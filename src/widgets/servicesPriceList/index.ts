@@ -1,1 +1,1 @@
-export { ServicesPriceList } from "./ui/ServicesPriceList";
+export { ServicesPriceList, ServicesPriceListForOneCategory } from "./ui/ServicesPriceList";

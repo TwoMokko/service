@@ -157,7 +157,7 @@
 					padding: 10px 16px;
 					border-radius: 8px;
 					background-color: $color-white;
-					max-height: 420px;
+					//max-height: 420px;
 					height: fit-content;
 					transition: $transition-0-3s;
 					width: 100%;
@@ -199,6 +199,7 @@
 
 					@include mobile {
 						padding-right: 16px;
+						max-height: 420px;
 					}
 				}
 

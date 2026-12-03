@@ -39,6 +39,7 @@
 // ============================================
 
 .btn {
+	width: fit-content;
 	padding: 8px 16px;
 	border: none;
 	border-radius: 6px;
@@ -176,6 +177,10 @@
 		margin: 0;
 	}
 }
+.subheading {
+	color: #6f6f74;
+	font-size: 14px;
+}
 
 .categoryCard {
 	border: 1px solid #e5e7eb;
@@ -275,13 +280,6 @@
 	justify-content: space-between;
 	align-items: center;
 	margin: 12px 0 8px 0;
-
-	h4 {
-		font-size: 14px;
-		font-weight: 600;
-		margin: 0;
-		color: #4b5563;
-	}
 }
 
 .slugWrap {
@@ -299,6 +297,9 @@
 }
 
 .serviceCard {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
 	border: 1px solid #e5e7eb;
 	border-radius: 6px;
 	padding: 12px 14px;
@@ -320,8 +321,9 @@
 }
 
 .serviceTitle {
-	font-weight: 500;
+	font-weight: 600;
 	font-size: 15px;
+	color: cadetblue;
 	//flex: 1;
 }
 
@@ -334,6 +336,20 @@
 
 .serviceFull {
 	grid-column: 1 / -1;
+}
+.infoFields {
+	padding: 20px 0;
+	border-bottom: 1px solid #d1d5db;
+}
+.paragraphFields {
+	display: flex;
+	align-items: flex-start;
+	gap: 6px;
+	margin-top: 6px;
+
+	.label {
+		flex: auto;
+	}
 }
 
 // ============================================
@@ -358,6 +374,7 @@
 
 .textarea {
 	width: 100%;
+	min-height: 180px;
 	border: 1px solid #d1d5db;
 	border-radius: 6px;
 	padding: 6px 10px;
@@ -374,7 +391,19 @@
 }
 
 .inputNumber {
-	width: 100px;
+	border: 1px solid #d1d5db;
+	border-radius: 6px;
+	padding: 6px 10px;
+	font-size: 14px;
+	outline: none;
+	transition: border-color 0.2s;
+	width: 100%;
+	box-sizing: border-box;
+
+	&:focus {
+		border-color: #3b82f6;
+		box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+	}
 }
 
 .inputMedium {
@@ -534,4 +563,34 @@
 	padding: 32px;
 	text-align: center;
 	color: #ef4444;
+}
+
+.editorLayout {
+	display: flex;
+	gap: 40px;
+}
+.aside {
+	flex: 30%;
+}
+.brandsList {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	max-height: 50svh;
+	overflow-y: auto;
+	margin-top: 10px;
+	padding-right: 10px;
+}
+
+.brand {
+	background-color: white;
+	width: 100%;
+	text-align: left;
+	border-radius: 4px;
+	padding: 4px 10px;
+	font-size: 14px;
+}
+
+.brandActive {
+	background-color: #e5e7eb;
 }
