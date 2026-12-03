@@ -6,6 +6,7 @@ import { useModal } from "@/src/app/_providers/ModalProvider";
 import { CategoryWithServices, ServiceWithCategory } from "@/src/shared/data/services/types";
 import { Button } from "@/src/shared/ui/button/Button";
 import { InfoBlock, InfoBlockProps } from "@/src/shared/ui/infoBlock/InfoBlock";
+import { ServicesPriceListForOneCategory } from "@/src/widgets/servicesPriceList";
 
 import styles from "./ServicesPageInfo.module.scss";
 
@@ -63,7 +64,7 @@ export function ServicesPageInfo({ category, service }: ServicesPageInfoProps) {
 					description={data.description}
 					imageSrc={bannerSrc}
 				/>
-				<section className="block-bottom">PRICE</section>
+				<ServicesPriceListForOneCategory oneCategory={data as CategoryWithServices} />
 				<InfoBlock content={mockData.content} title={mockData.title} />
 			</main>
 		</div>

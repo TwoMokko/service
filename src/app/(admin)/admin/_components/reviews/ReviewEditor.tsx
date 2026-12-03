@@ -145,7 +145,7 @@ export default function ReviewEditor({
 				)}
 				{(review.type === "photo" || review.type === "text-photo") && (
 					<div className={styles.serviceFull}>
-						<h4>Фотографии</h4>
+						<h4 className={styles.subheading}>Фотографии</h4>
 
 						{review.media.map((photo, index) => (
 							<div className={styles.innerItem} key={index}>
@@ -214,7 +214,7 @@ export default function ReviewEditor({
 				)}
 				{(review.type === "video" || review.type === "text-video") && (
 					<div className={styles.serviceFull}>
-						<h4>Видео</h4>
+						<h4 className={styles.subheading}>Видео</h4>
 
 						{review.media.map((video, index) => (
 							<div className={styles.innerItem} key={index}>

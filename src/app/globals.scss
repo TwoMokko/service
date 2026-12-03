@@ -114,6 +114,9 @@ input:focus {
 	font-weight: 600;
 	letter-spacing: -0.04em;
 
+	@include laptop {
+		font-size: 32px;
+	}
 	@include mobile {
 		font-size: 24px;
 	}

@@ -184,13 +184,21 @@ export default function ServicesEditor() {
 
 	return (
 		<>
-			<div className={styles.headerButtons}>
+			<div className={styles.sectionHeader}>
+				<h2>Категории и услуги ({categoryEntries.length})</h2>
+
 				<button
 					onClick={handleSave}
 					disabled={saving}
 					className={`${styles.btn} ${styles.btnSave}`}
 				>
 					{saving ? "Сохранение..." : "Сохранить всё с услугами"}
+				</button>
+			</div>
+
+			<div className={styles.sectionHeader}>
+				<button onClick={handleAddCategory} className={`${styles.btn} ${styles.btnAdd}`}>
+					+ Добавить категорию
 				</button>
 			</div>
 
@@ -205,17 +213,6 @@ export default function ServicesEditor() {
 			)}
 
 			<section className={styles.section}>
-				<div className={styles.sectionHeader}>
-					<h2>Категории и услуги ({categoryEntries.length})</h2>
-
-					<button
-						onClick={handleAddCategory}
-						className={`${styles.btn} ${styles.btnAdd}`}
-					>
-						+ Добавить категорию
-					</button>
-				</div>
-
 				{categoryEntries.map(([categorySlug, category]) => {
 					const categoryServices = category.serviceSlugs
 						.map((slug) => data.services[slug])

@@ -254,7 +254,9 @@ export default function ReviewsEditor() {
 
 	return (
 		<>
-			<div className={styles.headerButtons}>
+			<div className={styles.sectionHeader}>
+				<h2>Отзывы ({reviews.length})</h2>
+
 				<button
 					type="button"
 					onClick={handleSave}
@@ -277,7 +279,6 @@ export default function ReviewsEditor() {
 
 			<section className={styles.section}>
 				<div className={styles.sectionHeader}>
-					<h2>Отзывы ({reviews.length})</h2>
 					<button
 						type="button"
 						onClick={handleAddReview}

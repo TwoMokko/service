@@ -157,11 +157,11 @@ export default function CategoryEditor({
 					</div>
 
 					<div className={styles.servicesHeader}>
-						<h4>Услуги категории</h4>
+						<h4 className={styles.subheading}>Услуги категории</h4>
 
 						<button
 							type="button"
-							className={styles.btnAdd}
+							className={`${styles.btn} ${styles.btnAdd}`}
 							onClick={() => onAddService(categorySlug)}
 						>
 							+ Добавить услугу

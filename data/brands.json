@@ -4065,24 +4065,61 @@
 			"description": "Бренд avatr. Замена масла, фильтров, жидкостей. Доступные цены."
 		}
 	},
-	"new": {
-		"id": "new",
-		"title": "Новый бренд",
+	"brandnametest": {
+		"id": "brandnametest",
+		"title": "Новый бренд тест аааа",
 		"href": "",
-		"description": "",
+		"description": "описание нового бренда",
 		"info": {
-			"title": "",
-			"content": []
+			"title": "тест такой",
+			"content": [
+				{
+					"title": "раздел",
+					"paragraphs": ["текст раздела", "ааа"]
+				},
+				{
+					"title": "",
+					"paragraphs": ["без заголовка раздел"]
+				}
+			]
 		},
-		"prices": [],
+		"prices": [
+			{
+				"id": 1,
+				"title": "что-то",
+				"items": [
+					{
+						"title": "услуга 1",
+						"subtitle": "подзаголовок услуги",
+						"price": 3240
+					},
+					{
+						"title": "444",
+						"subtitle": "444",
+						"price": 466
+					}
+				]
+			},
+			{
+				"id": 2,
+				"title": "фвып",
+				"items": [
+					{
+						"title": "55",
+						"subtitle": "55",
+						"price": 5555
+					}
+				]
+			}
+		],
 		"meta": {
-			"title": "",
-			"description": ""
+			"title": "сео",
+			"description": "сео"
 		},
 		"salons": []
 	},
-	"new-b": {
-		"id": "new-b",
+	"new1": {
+		"id": "new1",
 		"title": "Новый бренд",
 		"href": "",
 		"description": "",

@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 
 import { Brand } from "@/src/shared/data/brands/types";
 
+import BrandEditor from "./BrandEditor";
+
 import styles from "../../admin.module.scss";
 
 export default function BrandsEditor() {
@@ -43,22 +45,24 @@ export default function BrandsEditor() {
 	}, []);
 
 	const validateBrands = () => {
+		const usedSlugs = new Set<string>();
+
 		for (const [slug, brand] of Object.entries(brands)) {
-			if (!slug.trim()) {
-				return "У бренда не указан slug.";
+			const newSlug = brand.id.trim();
+
+			if (!newSlug) {
+				return `У бренда «${brand.title || slug}» не указан slug.`;
 			}
 
-			if (!slug.trim()) {
-				return "У бренда не указан slug.";
+			if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(newSlug)) {
+				return `Slug «${newSlug}» содержит недопустимые символы. Используй латиницу, цифры и дефисы.`;
 			}
 
-			if (brand.id !== slug) {
-				return `Slug и ID бренда «${brand.title || slug}» не совпадают.`;
+			if (usedSlugs.has(newSlug)) {
+				return `Slug «${newSlug}» используется несколькими брендами.`;
 			}
 
-			if (!brand.title.trim()) {
-				return `У бренда «${slug}» не указано название.`;
-			}
+			usedSlugs.add(newSlug);
 
 			if (!brand.title.trim()) {
 				return `У бренда «${slug}» не указано название.`;
@@ -76,20 +80,43 @@ export default function BrandsEditor() {
 			return;
 		}
 
+		// Формируем объект с новыми slug в качестве ключей
+		const updatedBrands: Record<string, Brand> = {};
+
+		for (const [oldSlug, brand] of Object.entries(brands)) {
+			const newSlug = brand.id.trim();
+
+			if (newSlug in updatedBrands) {
+				setMessage(`Slug «${newSlug}» используется несколькими брендами.`);
+				return;
+			}
+
+			updatedBrands[newSlug] = {
+				...brand,
+				id: newSlug,
+			};
+		}
+
 		setSaving(true);
 		setMessage("");
 
 		try {
 			const response = await fetch("/api/admin/brands", {
 				method: "POST",
-				headers: {
-					"Content-Type": "application/json",
-				},
-				body: JSON.stringify(brands),
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify(updatedBrands),
 			});
 
 			if (!response.ok) {
 				throw new Error("Ошибка сохранения брендов");
+			}
+
+			setBrands(updatedBrands);
+
+			// После сохранения обновляем выбранный ключ
+			if (selectedSlug) {
+				const selectedBrand = brands[selectedSlug];
+				setSelectedSlug(selectedBrand?.id.trim() ?? null);
 			}
 
 			setMessage("Сохранено!");
@@ -174,7 +201,6 @@ export default function BrandsEditor() {
 	const handleUpdateSlug = (value: string) => {
 		if (!selectedSlug) return;
 
-		// Разрешаем латиницу, цифры и дефисы
 		const newSlug = value
 			.toLowerCase()
 			.trim()
@@ -182,33 +208,13 @@ export default function BrandsEditor() {
 			.replace(/-+/g, "-")
 			.replace(/^-|-$/g, "");
 
-		setBrands((prev) => {
-			if (newSlug && newSlug !== selectedSlug && newSlug in prev) {
-				setMessage("Такой slug уже существует");
-				return prev;
-			}
-
-			const updatedBrand = {
+		setBrands((prev) => ({
+			...prev,
+			[selectedSlug]: {
 				...prev[selectedSlug],
 				id: newSlug,
-			};
-
-			const updatedBrands = { ...prev };
-
-			delete updatedBrands[selectedSlug];
-
-			if (newSlug) {
-				updatedBrands[newSlug] = updatedBrand;
-			} else {
-				updatedBrands[selectedSlug] = updatedBrand;
-			}
-
-			return updatedBrands;
-		});
-
-		if (newSlug) {
-			setSelectedSlug(newSlug);
-		}
+			},
+		}));
 	};
 	const handleUpdateBrand = (field: keyof Brand, value: Brand[keyof Brand]) => {
 		if (!selectedSlug) return;
@@ -530,19 +536,40 @@ export default function BrandsEditor() {
 			<div className={styles.sectionHeader}>
 				<h2>Бренды ({brandSlugs.length})</h2>
 
-				<button type="button" className={styles.btn} onClick={handleSave} disabled={saving}>
-					{saving ? "Сохранение..." : "Сохранить"}
+				<button
+					type="button"
+					className={`${styles.btn} ${styles.btnSave}`}
+					onClick={handleSave}
+					disabled={saving}
+				>
+					{saving ? "Сохранение..." : "Сохранить всё с брендами"}
 				</button>
 			</div>
-			<button type="button" onClick={handleAddBrand}>
-				+ Добавить бренд
-			</button>
 
-			{message && <p>{message}</p>}
+			<div className={styles.sectionHeader}>
+				<button
+					type="button"
+					onClick={handleAddBrand}
+					className={`${styles.btn} ${styles.btnAdd}`}
+				>
+					+ Добавить бренд
+				</button>
+			</div>
+
+			{message && (
+				<div
+					className={`${styles.message} ${
+						message === "Сохранено!" ? styles.messageSuccess : styles.messageError
+					}`}
+				>
+					{message}
+				</div>
+			)}
 
 			<div className={styles.editorLayout}>
-				<aside>
+				<aside className={styles.aside}>
 					<input
+						className={styles.input}
 						type="search"
 						value={search}
 						onChange={(event) => setSearch(event.target.value)}
@@ -556,6 +583,7 @@ export default function BrandsEditor() {
 								type="button"
 								onClick={() => setSelectedSlug(slug)}
 								aria-pressed={selectedSlug === slug}
+								className={`${styles.brand} ${selectedSlug === slug ? styles.brandActive : ""}`}
 							>
 								{brands[slug].title}
 							</button>
@@ -565,259 +593,26 @@ export default function BrandsEditor() {
 
 				<div>
 					{selectedBrand ? (
-						<div>
-							<div>
-								<button type="button" onClick={handleDeleteBrand}>
-									Удалить бренд
-								</button>
-							</div>
-							<h3>Основная информация</h3>
-
-							<label>
-								Название
-								<input
-									value={selectedBrand.title}
-									onChange={(event) =>
-										handleUpdateBrand("title", event.target.value)
-									}
-								/>
-							</label>
-
-							<label>
-								ID / slug
-								<input
-									value={selectedSlug ?? ""}
-									onChange={(event) => handleUpdateSlug(event.target.value)}
-									placeholder="brand-name"
-								/>
-							</label>
-
-							<label>
-								Ссылка
-								<input
-									value={selectedBrand.href}
-									onChange={(event) =>
-										handleUpdateBrand("href", event.target.value)
-									}
-								/>
-							</label>
-
-							<label>
-								Краткое описание
-								<textarea
-									value={selectedBrand.description}
-									onChange={(event) =>
-										handleUpdateBrand("description", event.target.value)
-									}
-								/>
-							</label>
-
-							<h3>Салоны</h3>
-
-							{(["salon1", "salon2", "salon3"] as const).map((salon) => (
-								<label key={salon}>
-									<input
-										type="checkbox"
-										checked={selectedBrand.salons.includes(salon)}
-										onChange={(event) => {
-											const salons = event.target.checked
-												? [...selectedBrand.salons, salon]
-												: selectedBrand.salons.filter(
-														(item) => item !== salon,
-													);
-
-											handleUpdateBrand("salons", salons);
-										}}
-									/>
-									{salon}
-								</label>
-							))}
-
-							<h3>SEO</h3>
-
-							<label>
-								SEO-заголовок
-								<input
-									value={selectedBrand.meta.title}
-									onChange={(event) =>
-										handleUpdateMeta("title", event.target.value)
-									}
-								/>
-							</label>
-
-							<label>
-								SEO-описание
-								<textarea
-									value={selectedBrand.meta.description}
-									onChange={(event) =>
-										handleUpdateMeta("description", event.target.value)
-									}
-								/>
-							</label>
-
-							<h3>Информация о бренде</h3>
-							<label>
-								Заголовок информационного блока
-								<input
-									value={selectedBrand.info.title ?? ""}
-									onChange={(event) =>
-										handleUpdateInfoBlockTitle(event.target.value)
-									}
-								/>
-							</label>
-
-							{selectedBrand.info.content.map((item, index) => (
-								<div key={index}>
-									<label>
-										Заголовок раздела
-										<input
-											value={item.title}
-											onChange={(event) =>
-												handleUpdateInfoTitle(index, event.target.value)
-											}
-										/>
-									</label>
-									<button
-										type="button"
-										onClick={() => handleDeleteInfoSection(index)}
-									>
-										Удалить раздел
-									</button>
-
-									{item.paragraphs.map((paragraph, paragraphIndex) => (
-										<div key={paragraphIndex}>
-											<label>
-												Абзац {paragraphIndex + 1}
-												<textarea
-													value={paragraph}
-													onChange={(event) =>
-														handleUpdateInfoParagraph(
-															index,
-															paragraphIndex,
-															event.target.value,
-														)
-													}
-												/>
-											</label>
-
-											<button
-												type="button"
-												onClick={() =>
-													handleDeleteInfoParagraph(index, paragraphIndex)
-												}
-											>
-												Удалить абзац
-											</button>
-										</div>
-									))}
-									<button
-										type="button"
-										onClick={() => handleAddInfoParagraph(index)}
-									>
-										+ Добавить абзац
-									</button>
-								</div>
-							))}
-							<button type="button" onClick={handleAddInfoSection}>
-								+ Добавить раздел
-							</button>
-
-							<h3>Цены</h3>
-
-							{selectedBrand.prices.map((price, priceIndex) => (
-								<div key={price.id}>
-									<h4>Прайс-лист {priceIndex + 1}</h4>
-									<button
-										type="button"
-										onClick={() => handleDeletePrice(priceIndex)}
-									>
-										Удалить прайс-лист
-									</button>
-
-									<label>
-										Название прайс-листа
-										<input
-											value={price.title}
-											onChange={(event) =>
-												handleUpdatePriceTitle(
-													priceIndex,
-													event.target.value,
-												)
-											}
-										/>
-									</label>
-
-									{price.items.map((item, itemIndex) => (
-										<div key={itemIndex}>
-											<label>
-												Название услуги
-												<input
-													value={item.title}
-													onChange={(event) =>
-														handleUpdatePriceItem(
-															priceIndex,
-															itemIndex,
-															"title",
-															event.target.value,
-														)
-													}
-												/>
-											</label>
-
-											<label>
-												Подзаголовок
-												<input
-													value={item.subtitle}
-													onChange={(event) =>
-														handleUpdatePriceItem(
-															priceIndex,
-															itemIndex,
-															"subtitle",
-															event.target.value,
-														)
-													}
-												/>
-											</label>
-
-											<label>
-												Цена
-												<input
-													type="number"
-													value={item.price}
-													onChange={(event) =>
-														handleUpdatePriceItem(
-															priceIndex,
-															itemIndex,
-															"price",
-															Number(event.target.value),
-														)
-													}
-												/>
-											</label>
-
-											<button
-												type="button"
-												onClick={() =>
-													handleDeletePriceItem(priceIndex, itemIndex)
-												}
-											>
-												Удалить позицию
-											</button>
-										</div>
-									))}
-									<button
-										type="button"
-										onClick={() => handleAddPriceItem(priceIndex)}
-									>
-										+ Добавить позицию
-									</button>
-								</div>
-							))}
-
-							<button type="button" onClick={handleAddPrice}>
-								+ Добавить прайс-лист
-							</button>
-						</div>
+						<BrandEditor
+							brand={selectedBrand}
+							onUpdateBrand={handleUpdateBrand}
+							onUpdateMeta={handleUpdateMeta}
+							onUpdateSlug={handleUpdateSlug}
+							onDelete={handleDeleteBrand}
+							onUpdateInfoBlockTitle={handleUpdateInfoBlockTitle}
+							onUpdateInfoTitle={handleUpdateInfoTitle}
+							onUpdateInfoParagraph={handleUpdateInfoParagraph}
+							onAddInfoParagraph={handleAddInfoParagraph}
+							onDeleteInfoParagraph={handleDeleteInfoParagraph}
+							onAddInfoSection={handleAddInfoSection}
+							onDeleteInfoSection={handleDeleteInfoSection}
+							onUpdatePriceTitle={handleUpdatePriceTitle}
+							onUpdatePriceItem={handleUpdatePriceItem}
+							onAddPriceItem={handleAddPriceItem}
+							onDeletePriceItem={handleDeletePriceItem}
+							onAddPrice={handleAddPrice}
+							onDeletePrice={handleDeletePrice}
+						/>
 					) : (
 						<p>Выбери бренд из списка</p>
 					)}
