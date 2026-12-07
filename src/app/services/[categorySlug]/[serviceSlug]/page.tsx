@@ -49,6 +49,8 @@ export default async function ServicePage({ params }: ServicePageProps) {
 		notFound();
 	}
 
+	const allServices = getAllCategoriesWithServices();
+
 	const breadcrumbs = [
 		{ title: "Главная", href: "/" },
 		{ title: "Услуги", href: "/services" },
@@ -59,7 +61,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
 	return (
 		<div className="other-page">
 			<Breadcrumbs items={breadcrumbs} />
-			<ServicesPageInfo service={service} />
+			<ServicesPageInfo allServices={allServices} service={service} />
 			<About />
 			<FormService />
 			<Brands title="Ремонт и обслуживание популярных брендов" />

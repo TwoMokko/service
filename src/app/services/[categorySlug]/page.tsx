@@ -44,6 +44,8 @@ export default async function CategoryPage({ params }: ServicePageProps) {
 
 	if (!category) notFound();
 
+	const allServices = getAllCategoriesWithServices();
+
 	const breadcrumbs = [
 		{ title: "Главная", href: "/" },
 		{ title: "Услуги", href: "/services" },
@@ -53,7 +55,7 @@ export default async function CategoryPage({ params }: ServicePageProps) {
 	return (
 		<div className="other-page">
 			<Breadcrumbs items={breadcrumbs} />
-			<ServicesPageInfo category={category} />
+			<ServicesPageInfo allServices={allServices} category={category} />
 			<About />
 			<FormService />
 			<Brands title="Ремонт и обслуживание популярных брендов" />

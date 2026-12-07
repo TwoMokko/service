@@ -87,64 +87,6 @@ export function ServicesPriceList({ services, title }: ServicesPriceListProps) {
 										activeService={activeService}
 										isActive={activeCategory?.id === category.id}
 									/>
-
-									{/*<div*/}
-									{/*	className={`${styles.services__list_wrap} ${isActive && styles.activeCategoryListWrap} desk-hide`}*/}
-									{/*>*/}
-									{/*	<ul*/}
-									{/*		key={`mob-${category.id}`}*/}
-									{/*		className={`${styles.services__list} ${activeCategory?.id === category.id && styles.activeCategoryList}`}*/}
-									{/*	>*/}
-									{/*		{category.items.map((service) => (*/}
-									{/*			<li*/}
-									{/*				key={service.id}*/}
-									{/*				className={`${styles.services__list_item} ${activeService?.id === service.id && styles.activeService}`}*/}
-									{/*			>*/}
-									{/*				<article*/}
-									{/*					className={styles.service}*/}
-									{/*					onClick={() => handleService(service)}*/}
-									{/*					role="button"*/}
-									{/*					tabIndex={0}*/}
-									{/*					aria-expanded={*/}
-									{/*						activeService?.id === service.id*/}
-									{/*					}*/}
-									{/*					aria-label={`${service.title}${service.items?.length ? ", нажмите чтобы развернуть" : ""}`}*/}
-									{/*				>*/}
-									{/*					<div className={styles.service__title}>*/}
-									{/*						{service.title}*/}
-									{/*					</div>*/}
-									{/*					{service.items && (*/}
-									{/*						<IoIosArrowDown*/}
-									{/*							size={20}*/}
-									{/*							aria-hidden="true"*/}
-									{/*						/>*/}
-									{/*					)}*/}
-									{/*				</article>*/}
-									{/*				{service.items && (*/}
-									{/*					<ul className={styles.service__list}>*/}
-									{/*						{service.items?.map((itm) => (*/}
-									{/*							<li*/}
-									{/*								className={*/}
-									{/*									styles.service__list_item*/}
-									{/*								}*/}
-									{/*								key={itm.title}*/}
-									{/*							>*/}
-									{/*								<span>{itm.title}</span>*/}
-									{/*								<span*/}
-									{/*									className={styles.price}*/}
-									{/*								>*/}
-									{/*										от{" "}*/}
-									{/*									{formatPrice(itm.price)}{" "}*/}
-									{/*									₽*/}
-									{/*									</span>*/}
-									{/*							</li>*/}
-									{/*						))}*/}
-									{/*					</ul>*/}
-									{/*				)}*/}
-									{/*			</li>*/}
-									{/*		))}*/}
-									{/*	</ul>*/}
-									{/*</div>*/}
 								</li>
 							))}
 						</ul>

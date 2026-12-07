@@ -8,6 +8,8 @@ import { Button } from "@/src/shared/ui/button/Button";
 import { InfoBlock, InfoBlockProps } from "@/src/shared/ui/infoBlock/InfoBlock";
 import { ServicesPriceListForOneCategory } from "@/src/widgets/servicesPriceList";
 
+import { ServicesAside } from "./ServicesAside";
+
 import styles from "./ServicesPageInfo.module.scss";
 
 const mockData: InfoBlockProps = {
@@ -38,11 +40,14 @@ const mockData: InfoBlockProps = {
 		},
 	],
 };
+
+// TODO: данные добавить в услугу (заменить mock)
 interface ServicesPageInfoProps {
+	allServices: CategoryWithServices[];
 	category?: CategoryWithServices;
 	service?: ServiceWithCategory;
 }
-export function ServicesPageInfo({ category, service }: ServicesPageInfoProps) {
+export function ServicesPageInfo({ allServices, category, service }: ServicesPageInfoProps) {
 	const data: CategoryWithServices | ServiceWithCategory | undefined = category ?? service;
 	if (!data) return false;
 
@@ -52,19 +57,14 @@ export function ServicesPageInfo({ category, service }: ServicesPageInfoProps) {
 
 	return (
 		<div className={`container ${styles.section}`}>
-			<aside className={styles.aside}>
-				<div>
-					<h2>Наши услуги</h2>
-					<span>{data.items.length}</span>
-				</div>
-			</aside>
+			<ServicesAside allServices={allServices} />
 			<main className={styles.main}>
 				<BannerCategory
 					title={data.title}
 					description={data.description}
 					imageSrc={bannerSrc}
 				/>
-				<ServicesPriceListForOneCategory oneCategory={data as CategoryWithServices} />
+				<ServicesPriceListForOneCategory oneCategory={category} oneService={service} />
 				<InfoBlock content={mockData.content} title={mockData.title} />
 			</main>
 		</div>
