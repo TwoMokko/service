@@ -1,5 +1,7 @@
 "use client";
 
+import { MdOutlineClose } from "react-icons/md";
+
 import { CategoryWithServices } from "@/src/shared/data/services/types";
 import { useBurgerMenu } from "@/src/shared/lib/hooks/useBurgerMenu";
 
@@ -27,6 +29,21 @@ export function BurgerClient({ services }: BurgerClientProps) {
 			>
 				<span />
 			</button>
+
+			<div
+				className={`${styles.backdrop} ${isOpen ? styles.active : ""}`}
+				onClick={close}
+				aria-hidden="true"
+			>
+				<button
+					type="button"
+					className={styles.closeButton}
+					// onClick={close}
+					aria-label="Закрыть"
+				>
+					<MdOutlineClose />
+				</button>
+			</div>
 
 			<div
 				ref={menuRef}

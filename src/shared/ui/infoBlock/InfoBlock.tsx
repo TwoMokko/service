@@ -42,11 +42,13 @@ export function InfoBlock({ content, title, titlePage = false }: InfoBlockProps)
 					/>
 				</button>
 			)}
-			{content.map((item) => (
-				<article className={styles.paragraph}>
+			{content.map((item, index) => (
+				<article key={`${item.title}-${index}`} className={styles.paragraph}>
 					{item.title && <h3 className={styles.paragraph__title}>{item.title}</h3>}
-					{item.paragraphs.map((p) => (
-						<p className={styles.paragraph__text}>{p}</p>
+					{item.paragraphs.map((p, index) => (
+						<p key={index} className={styles.paragraph__text}>
+							{p}
+						</p>
 					))}
 				</article>
 			))}
