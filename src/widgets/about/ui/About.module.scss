@@ -14,6 +14,10 @@
 		display: flex;
 		gap: 40px;
 
+		@include laptop {
+			gap: 20px;
+		}
+
 		@include mobile {
 			flex-direction: column;
 			row-gap: 0;
@@ -163,6 +167,8 @@
 			}
 
 			.link {
+				flex: none;
+
 				@include mobile {
 					width: 100%;
 				}

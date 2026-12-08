@@ -1,5 +1,7 @@
 import React from "react";
 
+import Image from "next/image";
+
 import { InfoBlock, InfoBlockProps } from "@/src/shared/ui/infoBlock/InfoBlock";
 import { PlayIcon } from "@/src/shared/ui/playIcon/PlayIcon";
 
@@ -33,6 +35,15 @@ export function AboutPageInfo() {
 						Обзор сервисного <br />
 						центра PELETON
 					</p>
+				</div>
+
+				<div className={styles.img__wrap}>
+					<Image
+						src="/images/about/video-poster-about.webp"
+						alt=""
+						fill
+						className={styles.image}
+					/>
 				</div>
 			</div>
 		</div>

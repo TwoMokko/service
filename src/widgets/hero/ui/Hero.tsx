@@ -9,6 +9,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import React from "react";
 
 import Image from "next/image";
+import Link from "next/link";
 
 import { useModal } from "@/src/app/_providers/ModalProvider";
 import { brandsTitlesData } from "@/src/shared/data/brands";
@@ -90,7 +91,7 @@ export function Hero() {
 									data-fancybox="video-hero"
 									data-type="html5video"
 								>
-									<Button variant="outline" minWidth={306} className={styles.btn}>
+									<Button variant="outline" className={styles.btn} withIcon>
 										Смотреть видео о сервисе
 									</Button>
 								</a>
@@ -99,14 +100,19 @@ export function Hero() {
 							<div className={styles.brands__wrap}>
 								<h2 className={styles.brands__title}>Официальный сервис:</h2>
 								<div className={styles.brands__list}>
-									{brandsTitlesData.salon1.map((brand) => (
-										<div key={brand} className={styles.brands__item}>
+									{brandsTitlesData.official.map((brand) => (
+										<Link
+											prefetch={false}
+											href={`/brands/${brand}`}
+											key={brand}
+											className={styles.brands__item}
+										>
 											<Image
 												src={`/images/brands/icons/${brand}.svg`}
 												alt=""
 												fill
 											/>
-										</div>
+										</Link>
 									))}
 								</div>
 							</div>

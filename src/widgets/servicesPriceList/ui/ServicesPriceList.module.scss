@@ -113,7 +113,7 @@
 							color: $color-bg;
 						}
 
-						svg {
+						.iconArrow {
 							transform: rotate(180deg);
 						}
 					}
@@ -283,7 +283,7 @@
 				opacity: 1;
 			}
 
-			svg {
+			.iconArrow {
 				transform: rotate(180deg);
 			}
 
@@ -296,14 +296,16 @@
 		}
 	}
 
-	&:not(.active):hover {
-		.service {
-			&__title {
-				color: $color-primary;
-			}
+	@media (hover: hover) {
+		&:not(.active):hover {
+			.service {
+				&__title {
+					color: $color-primary;
+				}
 
-			svg {
-				fill: $color-primary;
+				svg {
+					fill: $color-primary;
+				}
 			}
 		}
 	}

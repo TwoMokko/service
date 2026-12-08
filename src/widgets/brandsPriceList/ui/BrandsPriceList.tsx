@@ -60,14 +60,14 @@ export function BrandsPriceList({
 									aria-label={`Категория ${category.title}`}
 								>
 									{/*<span className={styles.icon} aria-hidden="true">*/}
-									{/*	☀︎*/}
+									{/*	{IconBySlug({slug: category.slug})}*/}
 									{/*</span>*/}
 									<span>{category.title}</span>
 
 									<IoIosArrowDown
 										size={20}
 										aria-hidden="true"
-										className="desk-hide"
+										className={`${styles.iconArrow} desk-hide`}
 									/>
 								</button>
 

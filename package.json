@@ -4,8 +4,9 @@
 	"private": true,
 	"scripts": {
 		"dev": "next dev",
-		"build": "next build",
-		"start": "next start",
+		"build": "node scripts/build-static.mjs",
+		"build:next": "next build",
+		"start": "serve out",
 		"lint": "eslint",
 		"lint:fix": "eslint --fix",
 		"format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,css,scss,md}\"",
@@ -32,6 +33,7 @@
 		"eslint-plugin-prettier": "^5.5.4",
 		"prettier": "^3.6.2",
 		"sass": "^1.93.2",
+		"serve": "^14.2.8",
 		"typescript": "^5"
 	}
 }
