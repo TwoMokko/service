@@ -7,6 +7,7 @@ import { LuArrowUpRight } from "react-icons/lu";
 import Link from "next/link";
 
 import { CategoryWithServices } from "@/src/shared/data/services/types";
+import { IconBySlug } from "@/src/shared/ui/iconBySlug/IconBySlug";
 
 import styles from "./ServicesPageInfo.module.scss";
 
@@ -46,7 +47,7 @@ export function ServicesAside({ allServices }: ServicesAsideProps) {
 							onClick={() => handleCategory(category)}
 						>
 							<span className={styles.aside__categoryIcon} aria-hidden="true">
-								☀︎
+								{IconBySlug({ slug: category.slug })}
 							</span>
 							<span className={styles.aside__categoryTitle}>{category.title}</span>
 							<IoIosArrowDown

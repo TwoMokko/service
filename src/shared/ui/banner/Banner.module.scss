@@ -13,6 +13,7 @@
 	.img__wrap {
 		position: absolute;
 		inset: 0;
+		background-color: $color-bg;
 
 		> img {
 			object-fit: cover;

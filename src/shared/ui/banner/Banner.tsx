@@ -13,18 +13,32 @@ interface BannerProps {
 	title: string | ReactNode;
 	description: string | ReactNode;
 	imageSrc: string;
+	imageSrcNotebook?: string;
+	imageSrcMob?: string;
 	titlePage?: boolean;
 	brand?: Brand;
 }
 
-export function Banner({ title, description, imageSrc, titlePage = false, brand }: BannerProps) {
+export function Banner({
+	title,
+	description,
+	imageSrc,
+	imageSrcNotebook,
+	imageSrcMob,
+	titlePage = false,
+	brand,
+}: BannerProps) {
 	const { openModal } = useModal();
 
 	return (
 		<section className="container block-bottom">
 			<div className={styles.banner}>
 				<div className={styles.img__wrap}>
-					<Image src={imageSrc} alt="" className={styles.image} fill />
+					<picture>
+						<source media="(max-width: 767px)" srcSet={imageSrcMob ?? imageSrc} />
+						<source media="(max-width: 1600px)" srcSet={imageSrcNotebook ?? imageSrc} />
+						<Image src={imageSrc} alt="" fill className={styles.image} />
+					</picture>
 				</div>
 				<div className={styles.info}>
 					{titlePage ? (

@@ -3,6 +3,27 @@
 
 .hero {
 	position: relative;
+
+	// пагинация
+	:global(.swiper-pagination-bullet) {
+		width: 12px;
+		height: 12px;
+		background: transparent;
+		opacity: 1;
+		border: 1px solid $color-white;
+
+		&:global(.swiper-pagination-bullet-active) {
+			background: $color-white;
+		}
+	}
+
+	:global(.swiper-pagination) {
+		bottom: 30px !important;
+
+		@media (max-width: 768px) {
+			bottom: 20px !important;
+		}
+	}
 }
 
 .heroSwiper {
@@ -187,26 +208,5 @@
 				scale: 0.8;
 			}
 		}
-	}
-}
-
-// пагинация
-:global(.swiper-pagination-bullet) {
-	width: 12px;
-	height: 12px;
-	background: transparent;
-	opacity: 1;
-	border: 1px solid $color-white;
-
-	&:global(.swiper-pagination-bullet-active) {
-		background: $color-white;
-	}
-}
-
-:global(.swiper-pagination) {
-	bottom: 30px !important;
-
-	@media (max-width: 768px) {
-		bottom: 20px !important;
 	}
 }

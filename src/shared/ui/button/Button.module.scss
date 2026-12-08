@@ -2,6 +2,7 @@
 @use "../../../shared/styles/mixins" as *;
 
 .btn {
+	overflow: hidden;
 	font-size: 16px;
 	line-height: 1;
 	font-weight: 600;
@@ -38,9 +39,19 @@
 	background-color: $color-primary;
 	border: 1px solid $color-primary;
 
-	&:not(.btnArrowWrap):hover {
+	&:not(.btnArrowWrap, .btnIconWrap):hover {
 		background-color: $color-primary-hover;
 		border: 1px solid $color-primary-hover;
+	}
+
+	&.btnIconWrap {
+		background-color: transparent;
+		.text {
+			background-color: $color-primary;
+		}
+		.icon {
+			color: $color-primary;
+		}
 	}
 }
 
@@ -49,9 +60,19 @@
 	background-color: $color-bg;
 	border: 1px solid $color-bg;
 
-	&:not(.btnArrowWrap):hover {
+	&:not(.btnArrowWrap, .btnIconWrap):hover {
 		background-color: $color-bg-hover;
 		border: 1px solid $color-bg-hover;
+	}
+
+	&.btnIconWrap {
+		background-color: transparent;
+		.text {
+			background-color: $color-primary;
+		}
+		.icon {
+			color: $color-primary;
+		}
 	}
 }
 
@@ -65,6 +86,35 @@
 		color: $color-white;
 		background-color: $color-primary-hover;
 		border: 1px solid $color-primary-hover;
+	}
+}
+
+.btnIconWrap {
+	padding: 0;
+
+	.text {
+		flex: auto;
+		padding: 16px;
+		border-right: 1px solid $color-primary;
+		white-space: nowrap;
+
+		@include mobile {
+			padding: 13px;
+		}
+	}
+
+	.icon {
+		flex: none;
+		padding: 16px;
+
+		@include mobile {
+			padding: 12px;
+		}
+
+		svg {
+			height: 16px;
+			width: auto;
+		}
 	}
 }
 

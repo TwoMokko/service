@@ -89,7 +89,7 @@ export function About() {
 								datatype="html5video"
 								className={styles.link}
 							>
-								<Button minWidth={306} className={styles.btn}>
+								<Button className={styles.btn} withIcon>
 									Смотреть видео о сервисе
 								</Button>
 							</a>

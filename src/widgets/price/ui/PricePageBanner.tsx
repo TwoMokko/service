@@ -21,12 +21,22 @@ export function PricePageBanner({ title, titlePage = false }: PricePageBannerPro
 		<section className="container block-bottom">
 			<div className={styles.banner}>
 				<div className={styles.img__wrap}>
-					<Image
-						src="/images/banners/pricePage-banner-desk.png"
-						alt=""
-						className={styles.image}
-						fill
-					/>
+					<picture>
+						<source
+							media="(max-width: 767px)"
+							srcSet="/images/banners/pricePage-banner-mob.webp"
+						/>
+						<source
+							media="(max-width: 1600px)"
+							srcSet="/images/banners/pricePage-banner-note.webp"
+						/>
+						<Image
+							src="/images/banners/pricePage-banner-desk.webp"
+							alt=""
+							fill
+							className={styles.image}
+						/>
+					</picture>
 				</div>
 				<div className={styles.info}>
 					{titlePage ? (

@@ -182,6 +182,10 @@ input:focus {
 .block-bottom {
 	margin-bottom: 120px;
 
+	@include laptop {
+		margin-bottom: 80px;
+	}
+
 	@include mobile {
 		margin-bottom: 60px;
 	}

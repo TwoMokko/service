@@ -47,7 +47,9 @@ export default function ServicesPage() {
 				titlePage
 				title="Услуги официального сервиса"
 				description={description}
-				imageSrc="/images/services/services-banner-desk.png"
+				imageSrc="/images/services/services-banner-desk.webp"
+				imageSrcNotebook="/images/services/services-banner-note.webp"
+				imageSrcMob="/images/services/services-banner-mob.webp"
 			/>
 			<Services services={categories} />
 			<Brands title="Ремонт и обслуживание популярных брендов" />

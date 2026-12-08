@@ -12,6 +12,7 @@ import {
 import { useDevice } from "@/src/shared/lib/hooks/useDevice";
 import { formatPrice } from "@/src/shared/lib/utils/format-price";
 import { Button } from "@/src/shared/ui/button/Button";
+import { IconBySlug } from "@/src/shared/ui/iconBySlug/IconBySlug";
 
 import styles from "./ServicesPriceList.module.scss";
 
@@ -46,8 +47,7 @@ export function ServicesPriceList({ services, title }: ServicesPriceListProps) {
 		setActiveService(service);
 	};
 
-	// TODO: разнести на компоненты
-	// TODO: переписать иконки
+	// TODO: разнести на компоненты?
 	return (
 		<section
 			className={`${styles.servicesPriceList} container block-bottom`}
@@ -69,14 +69,14 @@ export function ServicesPriceList({ services, title }: ServicesPriceListProps) {
 										aria-label={`Категория ${category.title}`}
 									>
 										<span className={styles.icon} aria-hidden="true">
-											☀︎
+											{IconBySlug({ slug: category.slug })}
 										</span>
 										<span>{category.title}</span>
 
 										<IoIosArrowDown
 											size={20}
 											aria-hidden="true"
-											className="desk-hide"
+											className={`${styles.iconArrow} desk-hide`}
 										/>
 									</button>
 
@@ -253,55 +253,69 @@ export function ServicesPriceListForOneCategory({
 		setActiveService(service);
 	};
 
-	if (oneCategory)
-		return (
-			<section
-				className={`${styles.servicesPriceList} block-bottom`}
-				aria-label="Прайс-лист на услуги автосервиса"
-			>
-				<h2 className="section-title margin-bot">Стоимость на {oneCategory.title}</h2>
-				<div className={styles.wrapper}>
-					<div className={styles.main}>
-						<nav
-							className={`${styles.categories} desk-hide`}
-							aria-label="Категории услуг"
-						>
-							<ul className={styles.categories__list}>
-								<li>
-									<ServicesPriceListItemsMob
-										categories={[oneCategory]}
-										activeCategory={oneCategory}
-										handleService={handleService}
-										activeService={activeService}
-										isActive
-									/>
-								</li>
-							</ul>
-						</nav>
-						<ServicesPriceListItemsDesk
-							categories={[oneCategory]}
-							activeCategory={oneCategory}
-							handleService={handleService}
-							activeService={activeService}
-						/>
-					</div>
-					<div className={styles.bottom}>
-						<p>
-							Указана ориентировочная стоимость. Цена может измениться. Конечная
-							стоимость зависит от марки, модели и возраста вашего автомобиля, а также
-							от выбранных запасных частей и расходных материалов. Предложение не
-							является публичной офертой.
-						</p>
-						<Button
-							minWidth={214}
-							onClick={() => openModal("common")}
-							className={styles.btn}
-							aria-label="Записаться на сервис"
-						>
-							Записаться на сервис
-						</Button>
-					</div>
+	// Приводим входные данные к единому виду: всегда работаем с одной категорией
+	let category: CategoryWithServices | undefined;
+	let title: string | undefined;
+
+	if (oneService) {
+		// Оставляем в категории только одну услугу
+		category = {
+			...oneService.category,
+			items: oneService.category.items.filter((itm) => itm.id === oneService.id),
+		};
+		title = oneService.title;
+	} else if (oneCategory) {
+		category = oneCategory;
+		title = oneCategory.title;
+	}
+
+	if (!category || !title) return null;
+
+	return (
+		<section
+			className={`${styles.servicesPriceList} block-bottom`}
+			aria-label="Прайс-лист на услуги автосервиса"
+		>
+			<h2 className="section-title margin-bot">Стоимость на {title}</h2>
+			<div className={styles.wrapper}>
+				<div className={styles.main}>
+					<nav className={`${styles.categories} desk-hide`} aria-label="Категории услуг">
+						<ul className={styles.categories__list}>
+							<li>
+								<ServicesPriceListItemsMob
+									categories={[category]}
+									activeCategory={category}
+									handleService={handleService}
+									activeService={activeService}
+									isActive
+								/>
+							</li>
+						</ul>
+					</nav>
+					<ServicesPriceListItemsDesk
+						categories={[category]}
+						activeCategory={category}
+						handleService={handleService}
+						activeService={activeService}
+					/>
 				</div>
-			</section>
-		);
+				<div className={styles.bottom}>
+					<p>
+						Указана ориентировочная стоимость. Цена может измениться. Конечная стоимость
+						зависит от марки, модели и возраста вашего автомобиля, а также от выбранных
+						запасных частей и расходных материалов. Предложение не является публичной
+						офертой.
+					</p>
+					<Button
+						minWidth={214}
+						onClick={() => openModal("common")}
+						className={styles.btn}
+						aria-label="Записаться на сервис"
+					>
+						Записаться на сервис
+					</Button>
+				</div>
+			</div>
+		</section>
+	);
 }

@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { sectionTitles } from "@/src/shared/config";
-import { getBrandBySlug } from "@/src/shared/data/brands";
+import { brandsTitlesData, getBrandBySlug } from "@/src/shared/data/brands";
 import { getAllCategoriesWithServices } from "@/src/shared/data/services";
 import { SectionId } from "@/src/shared/types/types";
 import { Banner } from "@/src/shared/ui/banner/Banner";
@@ -18,6 +18,14 @@ import { Services } from "@/src/widgets/services";
 
 interface BrandPageProps {
 	params: Promise<{ brand: string }>;
+}
+export const dynamicParams = false; // Чтобы несуществующие бренды отдавали 404
+
+export async function generateStaticParams() {
+	const brands = brandsTitlesData.allBrands; // или как называется ваша функция получения списка брендов
+	return brands.map((brand) => ({
+		brand: brand,
+	}));
 }
 
 export async function generateMetadata({ params }: BrandPageProps): Promise<Metadata> {
@@ -64,7 +72,8 @@ export default async function BrandPage({ params }: BrandPageProps) {
 				titlePage
 				title={bannerTitle}
 				description={currentBrand.description}
-				imageSrc="/images/brands/banners/default-desk.png"
+				imageSrc="/images/brands/banners/default-desk.webp"
+				imageSrcMob="/images/brands/banners/default-mob.webp"
 				brand={currentBrand}
 			/>
 			<BrandsPriceListOnce brand={currentBrand} />
