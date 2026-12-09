@@ -8,7 +8,6 @@ interface ServiceEditorProps {
 	onDelete: (slug: string) => void;
 	slugDraft: string;
 	onSlugDraftChange: (value: string) => void;
-	onRename: (slug: string) => void;
 }
 
 export default function ServiceEditor({
@@ -17,7 +16,6 @@ export default function ServiceEditor({
 	onDelete,
 	slugDraft,
 	onSlugDraftChange,
-	onRename,
 }: ServiceEditorProps) {
 	const serviceSlug = service.slug;
 
@@ -74,10 +72,6 @@ export default function ServiceEditor({
 					value={slugDraft}
 					onChange={(event) => onSlugDraftChange(event.target.value)}
 				/>
-
-				<button type="button" className={styles.btn} onClick={() => onRename(serviceSlug)}>
-					Изменить slug
-				</button>
 			</div>
 
 			<input

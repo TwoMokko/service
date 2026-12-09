@@ -19,10 +19,12 @@ export const categories = data.categories;
 export const services = data.services;
 
 export function getAllCategories(): Category[] {
-	return Object.entries(categories).map(([slug, category]) => ({
-		...category,
-		slug,
-	}));
+	return Object.entries(categories)
+		.map(([slug, category]) => ({
+			...category,
+			slug,
+		}))
+		.sort((a, b) => a.order - b.order);
 }
 
 export function getAllServices(): Service[] {

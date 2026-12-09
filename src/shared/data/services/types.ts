@@ -20,6 +20,7 @@ export interface ServicePageBase {
 
 // Категория в JSON
 export interface Category extends ServicePageBase {
+	order: number;
 	serviceSlugs: string[];
 }
 

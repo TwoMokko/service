@@ -61,12 +61,33 @@ export default function ServicesEditor() {
 		setMessage("");
 
 		try {
+			// Применяем новые slug к данным перед сохранением
+			let updatedData = data;
+
+			// Сначала переименовываем категории
+			for (const oldSlug of Object.keys(updatedData.categories)) {
+				const newSlug = slugDrafts[`category:${oldSlug}`];
+
+				if (newSlug !== undefined && newSlug.trim() !== oldSlug) {
+					updatedData = renameCategory(updatedData, oldSlug, newSlug);
+				}
+			}
+
+			// Затем переименовываем услуги
+			for (const oldSlug of Object.keys(updatedData.services)) {
+				const newSlug = slugDrafts[`service:${oldSlug}`];
+
+				if (newSlug !== undefined && newSlug.trim() !== oldSlug) {
+					updatedData = renameService(updatedData, oldSlug, newSlug);
+				}
+			}
+
 			const response = await fetch("/api/admin/data", {
 				method: "POST",
 				headers: {
 					"Content-Type": "application/json",
 				},
-				body: JSON.stringify(data),
+				body: JSON.stringify(updatedData),
 			});
 
 			if (!response.ok) {
@@ -79,9 +100,12 @@ export default function ServicesEditor() {
 				throw new Error("Не удалось сохранить данные");
 			}
 
+			// Обновляем состояние после успешного сохранения
+			setData(updatedData);
+			setSlugDrafts({});
 			setMessage("Сохранено!");
-		} catch {
-			setMessage("Ошибка сохранения данных");
+		} catch (error) {
+			setMessage(error instanceof Error ? error.message : "Ошибка сохранения данных");
 		} finally {
 			setSaving(false);
 		}
@@ -129,6 +153,7 @@ export default function ServicesEditor() {
 		setData((prev) => (prev ? deleteCategory(prev, slug) : prev));
 	};
 
+	// TODO: переписать переименование в проверку на ошибку ли и передавать в categoryEditor и serviceEditor (там проверять)
 	const handleRenameCategory = (oldSlug: string) => {
 		if (!data) return;
 
@@ -238,8 +263,6 @@ export default function ServicesEditor() {
 									[key]: value,
 								}))
 							}
-							onRenameCategory={handleRenameCategory}
-							onRenameService={handleRenameService}
 						/>
 					);
 				})}

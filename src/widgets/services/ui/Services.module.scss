@@ -76,7 +76,11 @@
 				}
 
 				.title {
-					max-width: 270px;
+					max-width: 230px;
+
+					@include laptop {
+						max-width: 200px;
+					}
 
 					@include mobile {
 						max-width: 70%;
