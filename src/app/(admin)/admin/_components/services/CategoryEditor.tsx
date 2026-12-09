@@ -20,9 +20,6 @@ interface CategoryEditorProps {
 
 	slugDrafts: Record<string, string>;
 	onSlugDraftChange: (key: string, value: string) => void;
-
-	onRenameCategory: (slug: string) => void;
-	onRenameService: (slug: string) => void;
 }
 
 export default function CategoryEditor({
@@ -38,8 +35,6 @@ export default function CategoryEditor({
 	onDeleteService,
 	slugDrafts,
 	onSlugDraftChange,
-	onRenameCategory,
-	onRenameService,
 }: CategoryEditorProps) {
 	const categoryDraftKey = `category:${categorySlug}`;
 
@@ -47,6 +42,7 @@ export default function CategoryEditor({
 		<div className={styles.categoryCard}>
 			<div className={styles.categoryHeader} onClick={() => onToggle(categorySlug)}>
 				<div className={styles.categoryInfo}>
+					<span>{category.order}</span>
 					<h3 className={styles.categoryTitle}>{category.title || "Без названия"}</h3>
 
 					<span className={styles.categoryBadge}>{categoryServices.length} услуг</span>
@@ -92,6 +88,20 @@ export default function CategoryEditor({
 							className={styles.input}
 							placeholder="Название категории"
 						/>
+						<label className={styles.label}>
+							Порядок отображения
+							<input
+								type="number"
+								min={0}
+								value={category.order}
+								onChange={(event) =>
+									onUpdateCategory(categorySlug, {
+										order: Number(event.target.value),
+									})
+								}
+								className={styles.input}
+							/>
+						</label>
 
 						<div className={styles.slugWrap}>
 							<label className={styles.label}>Slug категории</label>
@@ -103,14 +113,6 @@ export default function CategoryEditor({
 									onSlugDraftChange(categoryDraftKey, event.target.value)
 								}
 							/>
-
-							<button
-								type="button"
-								className={styles.btn}
-								onClick={() => onRenameCategory(categorySlug)}
-							>
-								Изменить slug
-							</button>
 						</div>
 
 						<textarea
@@ -181,7 +183,6 @@ export default function CategoryEditor({
 								onSlugDraftChange={(value) =>
 									onSlugDraftChange(serviceDraftKey, value)
 								}
-								onRename={onRenameService}
 							/>
 						);
 					})}

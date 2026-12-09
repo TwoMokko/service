@@ -5,22 +5,24 @@
 			"title": "Слесарный ремонт",
 			"slug": "slesarny-remont",
 			"description": "Описание Слесарный Ремонт",
-			"serviceSlugs": ["new-5"],
+			"serviceSlugs": ["remont-transmissii", "zapusk-dvigatelya"],
 			"meta": {
 				"title": "Слесарный Ремонт seo",
 				"description": "SEO описание"
-			}
+			},
+			"order": 2
 		},
 		"diagnostika": {
 			"id": 4,
-			"title": "Диагностика",
+			"title": "Диагностика автомобиля",
 			"slug": "diagnostika",
 			"description": "Описание категории Диагностика",
-			"serviceSlugs": ["new-6", "new-7"],
+			"serviceSlugs": ["elektrika", "transmissia"],
 			"meta": {
 				"title": "Новая категория Диагностика",
 				"description": "SEO описание Диагностика"
-			}
+			},
+			"order": 4
 		},
 		"shinomontazh": {
 			"id": 5,
@@ -31,120 +33,80 @@
 			"meta": {
 				"title": "Новая категория Шиномонтаж",
 				"description": "SEO описание Шиномонтаж"
-			}
+			},
+			"order": 6
 		},
 		"tekhnicheskoe-obsluzhivanie": {
 			"id": 1,
 			"title": "Техническое обслуживание",
 			"slug": "tekhnicheskoe-obsluzhivanie",
 			"description": "Полный спектр работ по ТО автомобиля",
-			"serviceSlugs": ["filtry-zhidkosti", "transmissia", "dvigatel"],
+			"serviceSlugs": [
+				"filtry-zhidkosti",
+				"to-transmissia",
+				"dvigatel",
+				"to-elektrika",
+				"sistema-ohlazhdeniya",
+				"sistema-kondicionirovaniya",
+				"servisnyj-interval",
+				"dopolnitelnye-kuzovnye-raboty"
+			],
 			"meta": {
 				"title": "Техническое обслуживание | Автосервис",
 				"description": "Техническое обслуживание всех марок авто"
-			}
+			},
+			"order": 1
 		},
-		"test-cat-1": {
+		"zamena-zhidkostej-i-filtrov": {
 			"id": 6,
-			"slug": "test-cat-1",
-			"title": "Новая категория",
+			"slug": "zamena-zhidkostej-i-filtrov",
+			"title": "Замена жидкостей  и фильтров",
 			"description": "описание тест",
-			"serviceSlugs": ["test-serv", "new-service-444", "new-service-12"],
+			"serviceSlugs": [],
 			"meta": {
 				"title": "Новая категория",
 				"description": "сео категория"
-			}
+			},
+			"order": 3
+		},
+		"skhod-razval": {
+			"id": 7,
+			"slug": "skhod-razval",
+			"title": "Сход-развал",
+			"description": "",
+			"serviceSlugs": ["proverka", "regulirovka"],
+			"meta": {
+				"title": "Новая категория",
+				"description": ""
+			},
+			"order": 5
+		},
+		"kuzovnoj-remont": {
+			"id": 8,
+			"slug": "kuzovnoj-remont",
+			"title": "Кузовной ремонт",
+			"description": "",
+			"serviceSlugs": ["zamena-stekol", "svarochnye-raboty"],
+			"meta": {
+				"title": "Новая категория",
+				"description": ""
+			},
+			"order": 7
+		},
+		"elektrokary-i-gibridy": {
+			"id": 9,
+			"slug": "elektrokary-i-gibridy",
+			"title": "Электрокары  и гибриды",
+			"description": "",
+			"serviceSlugs": [],
+			"meta": {
+				"title": "Новая категория",
+				"description": ""
+			},
+			"order": 8
 		}
 	},
 	"services": {
-		"filtry-zhidkosti": {
-			"id": 1,
-			"slug": "filtry-zhidkosti",
-			"title": "Фильтры и жидкости",
-			"shortDescription": "Профессиональная замена масла",
-			"description": "Полная замена моторного масла с промывкой системы.",
-			"price": 1800,
-			"time": "30 мин",
-			"categorySlug": "tekhnicheskoe-obsluzhivanie",
-			"meta": {
-				"title": "Замена масла в двигателе | Автосервис",
-				"description": "Замена масла в двигателе по доступным ценам"
-			},
-			"items": [
-				{
-					"title": "Замена жидкости ГУР",
-					"price": 4500
-				},
-				{
-					"title": "Замена воздушного фильтра",
-					"price": 1800
-				},
-				{
-					"title": "Замена тормозной жидкости",
-					"price": 4500
-				},
-				{
-					"title": "Замена топливного фильтра",
-					"price": 3500
-				},
-				{
-					"title": "Замена сажевого фильтра",
-					"price": 6500
-				},
-				{
-					"title": "Замена салонного фильтра",
-					"price": 1800
-				},
-				{
-					"title": "Замена масляного насоса",
-					"price": 27000
-				},
-				{
-					"title": "Замена масляного фильтра",
-					"price": 1800
-				}
-			]
-		},
-		"transmissia": {
-			"id": 3,
-			"slug": "transmissia",
-			"title": "Трансмиссия",
-			"shortDescription": "Краткое описание",
-			"description": "Полное описание",
-			"price": 4200,
-			"time": "30 мин",
-			"categorySlug": "tekhnicheskoe-obsluzhivanie",
-			"meta": {
-				"title": "Новая услуга",
-				"description": "SEO описание"
-			},
-			"items": [
-				{
-					"title": "Частичная замена масла в АКПП",
-					"price": 5600
-				},
-				{
-					"title": "Замена масла в раздаточной коробке",
-					"price": 4500
-				},
-				{
-					"title": "Замена масла в мостах",
-					"price": 4500
-				},
-				{
-					"title": "Замена масла в МКПП",
-					"price": 4500
-				},
-				{
-					"title": "Замена масла в двигателе",
-					"price": 4200
-				},
-				{
-					"title": "Замена масла в АКПП",
-					"price": 5500
-				}
-			]
-		},
 		"dvigatel": {
 			"id": 5,
 			"slug": "dvigatel",
@@ -178,66 +140,6 @@
 				{
 					"title": "Техническое обслуживание двигателя",
 					"price": 6000
-				}
-			]
-		},
-		"new-6": {
-			"id": 6,
-			"slug": "new-6",
-			"title": "Электрика",
-			"shortDescription": "Краткое описание Электрика",
-			"description": "Полное описание Электрика",
-			"price": 3500,
-			"time": "30 мин",
-			"categorySlug": "diagnostika",
-			"meta": {
-				"title": "Новая услуга",
-				"description": "SEO описание"
-			},
-			"items": [
-				{
-					"title": "Компьютерная диагностика двигателя",
-					"price": 3500
-				},
-				{
-					"title": "Диагностика стартера",
-					"price": 6000
-				},
-				{
-					"title": "Диагностика ошибок автомобиля",
-					"price": 3500
-				},
-				{
-					"title": "Диагностика генератора",
-					"price": 3500
-				},
-				{
-					"title": "Диагностика электрики",
-					"price": 3500
-				},
-				{
-					"title": "Диагностика ЭБУ автомобиля",
-					"price": 3500
-				}
-			]
-		},
-		"new-7": {
-			"id": 7,
-			"slug": "new-7",
-			"title": "Трансмиссия",
-			"shortDescription": "Краткое описание Трансмиссия",
-			"description": "Полное описание Трансмиссия",
-			"price": 3500,
-			"time": "30 мин",
-			"categorySlug": "diagnostika",
-			"meta": {
-				"title": "Новая услуга",
-				"description": "SEO описание"
-			},
-			"items": [
-				{
-					"title": "Диагностика АКПП",
-					"price": 3500
 				}
 			]
 		},
@@ -285,33 +187,137 @@
 				}
 			]
 		},
-		"test-serv": {
-			"id": 10,
-			"slug": "test-serv",
-			"title": "Новая услуга 565",
-			"shortDescription": "тест",
-			"description": "тест",
-			"price": 0,
+		"filtry-zhidkosti": {
+			"id": 1,
+			"slug": "filtry-zhidkosti",
+			"title": "Фильтры и жидкости",
+			"shortDescription": "краткое описание",
+			"description": "описание",
+			"price": 1800,
 			"time": "30 мин",
-			"categorySlug": "test-cat-1",
+			"categorySlug": "tekhnicheskoe-obsluzhivanie",
 			"meta": {
-				"title": "Новая услуга",
-				"description": "сео услуга"
+				"title": "",
+				"description": ""
 			},
 			"items": [
 				{
-					"title": "мини услуга внутренняя",
-					"price": 43400
+					"title": "Замена жидкости ГУР",
+					"price": 4500
 				},
 				{
-					"title": "внутри 1",
-					"price": 656
+					"title": "Замена воздушного фильтра",
+					"price": 1800
+				},
+				{
+					"title": "Замена тормозной жидкости",
+					"price": 4500
+				},
+				{
+					"title": "Замена топливного фильтра",
+					"price": 3500
+				},
+				{
+					"title": "Замена сажевого фильтра",
+					"price": 6500
+				},
+				{
+					"title": "Замена салонного фильтра",
+					"price": 1800
+				},
+				{
+					"title": "Замена масляного насоса",
+					"price": 27000
+				},
+				{
+					"title": "Замена масляного фильтра",
+					"price": 1800
 				}
 			]
 		},
-		"new-5": {
+		"sistema-ohlazhdeniya": {
+			"id": 11,
+			"slug": "sistema-ohlazhdeniya",
+			"title": "Система охлаждения",
+			"shortDescription": "описание",
+			"description": "описание полное",
+			"price": 18000,
+			"time": "30 мин",
+			"categorySlug": "tekhnicheskoe-obsluzhivanie",
+			"meta": {
+				"title": "Новая услуга",
+				"description": ""
+			},
+			"items": [
+				{
+					"title": "Замена помпы (замена водяного насоса)",
+					"price": 18000
+				}
+			]
+		},
+		"sistema-kondicionirovaniya": {
+			"id": 12,
+			"slug": "sistema-kondicionirovaniya",
+			"title": "Система кондиционирования",
+			"shortDescription": "описание",
+			"description": "полное описание",
+			"price": 2500,
+			"time": "30 мин",
+			"categorySlug": "tekhnicheskoe-obsluzhivanie",
+			"meta": {
+				"title": "Новая услуга",
+				"description": ""
+			},
+			"items": [
+				{
+					"title": "Очистка автомобильного кондиционера",
+					"price": 2500
+				}
+			]
+		},
+		"servisnyj-interval": {
+			"id": 13,
+			"slug": "servisnyj-interval",
+			"title": "Сервисный интервал",
+			"shortDescription": "описание",
+			"description": "описание полное",
+			"price": 800,
+			"time": "30 мин",
+			"categorySlug": "tekhnicheskoe-obsluzhivanie",
+			"meta": {
+				"title": "Новая услуга",
+				"description": ""
+			},
+			"items": [
+				{
+					"title": "Сброс межсервисного интервала",
+					"price": 800
+				}
+			]
+		},
+		"dopolnitelnye-kuzovnye-raboty": {
+			"id": 14,
+			"slug": "dopolnitelnye-kuzovnye-raboty",
+			"title": "Дополнительные кузовные работы",
+			"shortDescription": "описание",
+			"description": "полное описание",
+			"price": 2500,
+			"time": "30 мин",
+			"categorySlug": "tekhnicheskoe-obsluzhivanie",
+			"meta": {
+				"title": "Новая услуга",
+				"description": ""
+			},
+			"items": [
+				{
+					"title": "Смазка замков и петель",
+					"price": 2500
+				}
+			]
+		},
+		"remont-transmissii": {
 			"id": 4,
-			"slug": "new-5",
+			"slug": "remont-transmissii",
 			"title": "Ремонт трансмиссии",
 			"shortDescription": "Краткое описание Ремонт трансмиссии",
 			"description": "Полное описание Ремонт трансмиссии",
@@ -350,43 +356,276 @@
 				{
 					"title": "Адаптация КПП",
 					"price": 5500
+				},
+				{
+					"title": "Ремонт мехатроника",
+					"price": 25000
+				},
+				{
+					"title": "Ремонт коробки DSG",
+					"price": 25000
+				},
+				{
+					"title": "Ремонт гидротрансформатора АКПП",
+					"price": 25000
+				},
+				{
+					"title": "Замена пыльника внутреннего шруса",
+					"price": 6800
+				},
+				{
+					"title": "Ремонт коробки DSG 7",
+					"price": 25000
+				},
+				{
+					"title": "Замена внутреннего шруса",
+					"price": 6800
+				},
+				{
+					"title": "Ремонт редуктора заднего моста",
+					"price": 15000
 				}
 			]
 		},
-		"new-service-444": {
-			"id": 11,
-			"slug": "new-service-444",
-			"title": "Новая услуга тест",
-			"shortDescription": "aaa",
-			"description": "aer",
-			"price": 0,
+		"zapusk-dvigatelya": {
+			"id": 15,
+			"slug": "zapusk-dvigatelya",
+			"title": "Запуск двигателя",
+			"shortDescription": "",
+			"description": "",
+			"price": 800,
 			"time": "30 мин",
-			"categorySlug": "test-cat-1",
+			"categorySlug": "slesarny-remont",
 			"meta": {
 				"title": "Новая услуга",
 				"description": ""
 			},
 			"items": [
 				{
-					"title": "12123",
-					"price": 1111
+					"title": "Замена стартера",
+					"price": 6500
+				},
+				{
+					"title": "Замена катушки зажигания",
+					"price": 800
+				},
+				{
+					"title": "Замена замка зажигания",
+					"price": 8500
 				}
 			]
 		},
-		"new-service-12": {
-			"id": 12,
-			"slug": "new-service-12",
-			"title": "Новая услуга рррр",
+		"zamena-stekol": {
+			"id": 16,
+			"slug": "zamena-stekol",
+			"title": "Замена стекол",
 			"shortDescription": "",
 			"description": "",
-			"price": 0,
+			"price": 3000,
 			"time": "30 мин",
-			"categorySlug": "test-cat-1",
+			"categorySlug": "kuzovnoj-remont",
 			"meta": {
 				"title": "Новая услуга",
 				"description": ""
 			},
-			"items": []
+			"items": [
+				{
+					"title": "Вклейка лобового стекла",
+					"price": 3000
+				}
+			]
+		},
+		"svarochnye-raboty": {
+			"id": 17,
+			"slug": "svarochnye-raboty",
+			"title": "Сварочные работы",
+			"shortDescription": "",
+			"description": "",
+			"price": 4468,
+			"time": "30 мин",
+			"categorySlug": "kuzovnoj-remont",
+			"meta": {
+				"title": "Новая услуга",
+				"description": ""
+			},
+			"items": [
+				{
+					"title": "Сварка днища автомобиля",
+					"price": 4500
+				},
+				{
+					"title": "Сварка крыла автомобиля",
+					"price": 4500
+				},
+				{
+					"title": "Сварка порогов",
+					"price": 4500
+				},
+				{
+					"title": "Сварочные работы кузова",
+					"price": 4500
+				}
+			]
+		},
+		"elektrika": {
+			"id": 6,
+			"slug": "elektrika",
+			"title": "Электрика",
+			"shortDescription": "Краткое описание Электрика",
+			"description": "Полное описание Электрика",
+			"price": 3500,
+			"time": "30 мин",
+			"categorySlug": "diagnostika",
+			"meta": {
+				"title": "Новая услуга",
+				"description": "SEO описание"
+			},
+			"items": [
+				{
+					"title": "Компьютерная диагностика двигателя",
+					"price": 3500
+				},
+				{
+					"title": "Диагностика стартера",
+					"price": 6000
+				},
+				{
+					"title": "Диагностика ошибок автомобиля",
+					"price": 3500
+				},
+				{
+					"title": "Диагностика генератора",
+					"price": 3500
+				},
+				{
+					"title": "Диагностика электрики",
+					"price": 3500
+				},
+				{
+					"title": "Диагностика ЭБУ автомобиля",
+					"price": 3500
+				}
+			]
+		},
+		"to-elektrika": {
+			"id": 10,
+			"slug": "to-elektrika",
+			"title": "Электрика",
+			"shortDescription": "описание",
+			"description": "описание полное",
+			"price": 3000,
+			"time": "30 мин",
+			"categorySlug": "tekhnicheskoe-obsluzhivanie",
+			"meta": {
+				"title": "",
+				"description": ""
+			},
+			"items": [
+				{
+					"title": "Проверка АКБ",
+					"price": 3000
+				}
+			]
+		},
+		"to-transmissia": {
+			"id": 3,
+			"slug": "to-transmissia",
+			"title": "Трансмиссия",
+			"shortDescription": "Краткое описание",
+			"description": "Полное описание",
+			"price": 4200,
+			"time": "30 мин",
+			"categorySlug": "tekhnicheskoe-obsluzhivanie",
+			"meta": {
+				"title": "Новая услуга",
+				"description": "SEO описание"
+			},
+			"items": [
+				{
+					"title": "Частичная замена масла в АКПП",
+					"price": 5600
+				},
+				{
+					"title": "Замена масла в раздаточной коробке",
+					"price": 4500
+				},
+				{
+					"title": "Замена масла в мостах",
+					"price": 4500
+				},
+				{
+					"title": "Замена масла в МКПП",
+					"price": 4500
+				},
+				{
+					"title": "Замена масла в двигателе",
+					"price": 4200
+				},
+				{
+					"title": "Замена масла в АКПП",
+					"price": 5500
+				}
+			]
+		},
+		"transmissia": {
+			"id": 7,
+			"slug": "transmissia",
+			"title": "Трансмиссия",
+			"shortDescription": "Краткое описание Трансмиссия",
+			"description": "Полное описание Трансмиссия",
+			"price": 3500,
+			"time": "30 мин",
+			"categorySlug": "diagnostika",
+			"meta": {
+				"title": "Новая услуга",
+				"description": "SEO описание"
+			},
+			"items": [
+				{
+					"title": "Диагностика АКПП",
+					"price": 3500
+				}
+			]
+		},
+		"proverka": {
+			"id": 18,
+			"slug": "proverka",
+			"title": "Проверка",
+			"shortDescription": "",
+			"description": "",
+			"price": 1500,
+			"time": "30 мин",
+			"categorySlug": "skhod-razval",
+			"meta": {
+				"title": "Новая услуга",
+				"description": ""
+			},
+			"items": [
+				{
+					"title": "Проверка углов установки колес",
+					"price": 1500
+				}
+			]
+		},
+		"regulirovka": {
+			"id": 19,
+			"slug": "regulirovka",
+			"title": "Регулировка",
+			"shortDescription": "",
+			"description": "",
+			"price": 3500,
+			"time": "30 мин",
+			"categorySlug": "skhod-razval",
+			"meta": {
+				"title": "Новая услуга",
+				"description": ""
+			},
+			"items": [
+				{
+					"title": "Регулировка сход-развала",
+					"price": 3500
+				}
+			]
 		}
 	}
 }

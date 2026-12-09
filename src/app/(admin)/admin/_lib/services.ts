@@ -114,6 +114,10 @@ export function deleteService(data: AdminData, serviceSlug: ServiceSlug): AdminD
 export function addCategory(data: AdminData): AdminData {
 	const maxId = Math.max(0, ...Object.values(data.categories).map((category) => category.id));
 
+	const maxOrder = Math.max(
+		0,
+		...Object.values(data.categories).map((category) => category.order ?? 0),
+	);
 	const id = maxId + 1;
 	const slug = `new-category-${id}`;
 
@@ -127,6 +131,7 @@ export function addCategory(data: AdminData): AdminData {
 			title: "Новая категория",
 			description: "",
 		},
+		order: maxOrder + 1,
 	};
 
 	return {

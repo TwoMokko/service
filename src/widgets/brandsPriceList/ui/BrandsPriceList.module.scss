@@ -185,6 +185,7 @@
 
 	.categories {
 		width: 300px;
+		flex: none;
 
 		@include mobile {
 			width: 100%;
@@ -215,6 +216,7 @@
 				transition: $transition-0-3s;
 				width: 100%;
 				background-color: $color-white;
+				text-align: start;
 
 				@include mobile {
 					font-size: 14px;

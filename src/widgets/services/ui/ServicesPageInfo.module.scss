@@ -18,7 +18,7 @@
 		flex: none;
 
 		@include laptop {
-			width: 265px;
+			width: 280px;
 		}
 
 		@include mobile {
@@ -269,9 +269,11 @@
 		.title {
 			max-width: 750px;
 			letter-spacing: -0.02em;
+			margin-bottom: 16px;
 
 			@include mobile {
 				max-width: 100%;
+				margin-bottom: 8px;
 			}
 		}
 
@@ -279,12 +281,11 @@
 			font-size: 16px;
 			line-height: 1.1;
 			letter-spacing: -0.02em;
-			margin: 16px 0 24px;
+			margin-bottom: 24px;
 			max-width: 533px;
 
 			@include mobile {
 				max-width: 100%;
-				margin-top: 8px;
 			}
 		}
 
