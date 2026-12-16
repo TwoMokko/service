@@ -8,7 +8,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 
 import Link from "next/link";
 
-import { promoData } from "@/src/shared/data/promo/promo";
+import { Promo } from "@/src/shared/data/promo/types";
 import { SectionId } from "@/src/shared/types/types";
 import { Button } from "@/src/shared/ui/button/Button";
 import { SwiperControls } from "@/src/shared/ui/swiperControls/SwiperControls";
@@ -17,10 +17,11 @@ import { PromoCard } from "@/src/widgets/promo/ui/PromoCard";
 import styles from "./PromoSwiper.module.scss";
 
 interface PromoSwiperProps {
+	promos: Promo[];
 	idSection: string;
 	titleSection: string;
 }
-export function PromoSwiper({ idSection, titleSection }: PromoSwiperProps) {
+export function PromoSwiper({ idSection, titleSection, promos }: PromoSwiperProps) {
 	const navigation = {
 		prevEl: "[data-promo-prev]",
 		nextEl: "[data-promo-next]",
@@ -62,7 +63,7 @@ export function PromoSwiper({ idSection, titleSection }: PromoSwiperProps) {
 						loop={false}
 						className={styles.swiper}
 					>
-						{promoData.map((promo) => (
+						{promos.map((promo) => (
 							<SwiperSlide key={promo.id} className={styles.slide}>
 								<PromoCard promo={promo} />
 							</SwiperSlide>
@@ -77,7 +78,7 @@ export function PromoSwiper({ idSection, titleSection }: PromoSwiperProps) {
 				</div>
 
 				<div className={`${styles.wrapper} desk-hide`}>
-					{promoData.slice(0, 3).map((promo) => (
+					{promos.slice(0, 3).map((promo) => (
 						<PromoCard key={promo.id} promo={promo} />
 					))}
 				</div>

@@ -535,6 +535,13 @@ export default function BrandsEditor() {
 		<section>
 			<div className={styles.sectionHeader}>
 				<h2>Бренды ({brandSlugs.length})</h2>
+				<button
+					type="button"
+					onClick={handleAddBrand}
+					className={`${styles.btn} ${styles.btnAdd}`}
+				>
+					+ Добавить бренд
+				</button>
 
 				<button
 					type="button"
@@ -543,16 +550,6 @@ export default function BrandsEditor() {
 					disabled={saving}
 				>
 					{saving ? "Сохранение..." : "Сохранить всё с брендами"}
-				</button>
-			</div>
-
-			<div className={styles.sectionHeader}>
-				<button
-					type="button"
-					onClick={handleAddBrand}
-					className={`${styles.btn} ${styles.btnAdd}`}
-				>
-					+ Добавить бренд
 				</button>
 			</div>
 

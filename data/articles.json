@@ -1,14 +1,14 @@
 {
 	"oil-change-guide": {
 		"slug": "oil-change-guide",
-		"title": "Почему течет масло из АКПП? Причины и решение проблемы",
-		"serviceSlug": "tekhnicheskoe-obsluzhivanie",
-		"date": "13.11.26",
+		"title": "Почему течет масло из АКПП? Причины и решение проблемы 333",
+		"serviceSlug": "diagnostika",
+		"date": "2026-12-01",
 		"img": "oil-change-guide.png",
 		"subtitle": [
 			{
 				"type": "paragraph",
-				"text": "При обслуживании — специальное предложение"
+				"text": "При обслуживании — специальное предложение 1111"
 			}
 		],
 		"content": [
@@ -76,6 +76,47 @@
 			"description": "дескрипшн"
 		}
 	},
+	"article-2": {
+		"slug": "article-2",
+		"title": "Как часто менять масло 2",
+		"serviceSlug": "diagnostika",
+		"date": "13.11.26",
+		"img": "3.png",
+		"subtitle": [
+			{
+				"type": "paragraph",
+				"text": "При обслуживании — специальное предложение"
+			}
+		],
+		"content": [
+			{
+				"type": "paragraph",
+				"text": "Автоматическая коробка передач не может работать без масла..."
+			},
+			{
+				"type": "heading",
+				"level": 2,
+				"text": "Почему важно следить за маслом"
+			},
+			{
+				"type": "paragraph",
+				"text": "Оно служит смазкой для подшипников и отводит тепло..."
+			},
+			{
+				"type": "list",
+				"ordered": true,
+				"items": [
+					"Снижает трение деталей",
+					"Отводит тепло",
+					"Обеспечивает работу гидравлической системы"
+				]
+			}
+		],
+		"meta": {
+			"title": "тайтл Как часто менять масло 2",
+			"description": "дескрипшн"
+		}
+	},
 	"article-1": {
 		"slug": "article-1",
 		"title": "Как часто менять масло 1",
@@ -116,45 +157,21 @@
 			"description": "дескрипшн"
 		}
 	},
-	"article-2": {
-		"slug": "article-2",
-		"title": "Как часто менять масло 2",
-		"serviceSlug": "diagnostika",
-		"date": "13.11.26",
-		"img": "3.png",
-		"subtitle": [
-			{
-				"type": "paragraph",
-				"text": "При обслуживании — специальное предложение"
-			}
-		],
+	"teeeeeest": {
+		"slug": "teeeeeest",
+		"title": "Новая статья",
+		"serviceSlug": "shinomontazh",
+		"date": "2027-02-24",
+		"img": "4.png",
 		"content": [
 			{
 				"type": "paragraph",
-				"text": "Автоматическая коробка передач не может работать без масла..."
-			},
-			{
-				"type": "heading",
-				"level": 2,
-				"text": "Почему важно следить за маслом"
-			},
-			{
-				"type": "paragraph",
-				"text": "Оно служит смазкой для подшипников и отводит тепло..."
-			},
-			{
-				"type": "list",
-				"ordered": true,
-				"items": [
-					"Снижает трение деталей",
-					"Отводит тепло",
-					"Обеспечивает работу гидравлической системы"
-				]
+				"text": "оарпрпвпавпавпа"
 			}
 		],
 		"meta": {
-			"title": "тайтл Как часто менять масло 2",
-			"description": "дескрипшн"
+			"title": "ааааа тест",
+			"description": "ааа тест"
 		}
 	}
 }

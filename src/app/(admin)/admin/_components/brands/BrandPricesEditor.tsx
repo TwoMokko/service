@@ -34,7 +34,7 @@ export default function BrandPricesEditor({
 
 			{prices.map((price, priceIndex) => (
 				<div key={price.id} className={styles.infoFields}>
-					<div className={styles.sectionHeader}>
+					<div className={styles.servicesHeader}>
 						<h4>Прайс-лист {priceIndex + 1}</h4>
 
 						<button

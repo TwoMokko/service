@@ -141,8 +141,39 @@ export default function ReviewsEditor() {
 		);
 	};
 
-	const handleDeleteReview = (id: number) => {
-		setReviews((prev) => prev.filter((review) => review.id !== id));
+	const handleDeleteReview = async (id: number) => {
+		const confirmed = confirm("Удалить этот отзыв?");
+
+		if (!confirmed) return;
+
+		const updatedReviews = reviews.filter((review) => review.id !== id);
+
+		try {
+			const response = await fetch("/api/admin/reviews", {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json",
+				},
+				body: JSON.stringify({ reviews: updatedReviews }),
+			});
+
+			if (!response.ok) {
+				throw new Error("Не удалось удалить отзыв");
+			}
+
+			setReviews(updatedReviews);
+
+			setReviewDrafts((prev) => {
+				const updated = { ...prev };
+				delete updated[id];
+				return updated;
+			});
+
+			setMessage("Отзыв удалён");
+		} catch (error) {
+			console.error(error);
+			setMessage("Ошибка удаления отзыва");
+		}
 	};
 
 	const handleChangeReviewType = (id: number, type: Review["type"]) => {
@@ -259,6 +290,14 @@ export default function ReviewsEditor() {
 
 				<button
 					type="button"
+					onClick={handleAddReview}
+					className={`${styles.btn} ${styles.btnAdd}`}
+				>
+					+ Добавить отзыв
+				</button>
+
+				<button
+					type="button"
 					onClick={handleSave}
 					disabled={saving}
 					className={`${styles.btn} ${styles.btnSave}`}
@@ -278,16 +317,6 @@ export default function ReviewsEditor() {
 			)}
 
 			<section className={styles.section}>
-				<div className={styles.sectionHeader}>
-					<button
-						type="button"
-						onClick={handleAddReview}
-						className={`${styles.btn} ${styles.btnAdd}`}
-					>
-						+ Добавить отзыв
-					</button>
-				</div>
-
 				{reviews.length === 0 ? (
 					<p>Пока отзывов нет.</p>
 				) : (

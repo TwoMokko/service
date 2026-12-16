@@ -4126,22 +4126,6 @@
 		},
 		"salons": []
 	},
-	"new1": {
-		"id": "new1",
-		"title": "Новый бренд",
-		"href": "",
-		"description": "",
-		"info": {
-			"title": "",
-			"content": []
-		},
-		"prices": [],
-		"meta": {
-			"title": "",
-			"description": ""
-		},
-		"salons": []
-	},
 	"tenet": {
 		"id": "tenet",
 		"title": "tenet",
