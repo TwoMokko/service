@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import type { Category, Service } from "@/src/shared/data/services/types";
 
@@ -20,13 +20,22 @@ import CategoryEditor from "./CategoryEditor";
 
 import styles from "../../admin.module.scss";
 
-export default function ServicesEditor() {
+interface ServicesEditorProps {
+	onUnsavedChanges: (hasChanges: boolean) => void;
+}
+export default function ServicesEditor({ onUnsavedChanges }: ServicesEditorProps) {
 	const [data, setData] = useState<AdminData | null>(null);
+	const initialData = useRef<AdminData | null>(null);
 	const [loading, setLoading] = useState(true);
 	const [saving, setSaving] = useState(false);
 	const [message, setMessage] = useState("");
 	const [slugDrafts, setSlugDrafts] = useState<Record<string, string>>({});
 	const [expandedCategories, setExpandedCategories] = useState<Record<string, boolean>>({});
+
+	const hasUnsavedChanges =
+		data !== null &&
+		initialData.current !== null &&
+		JSON.stringify(data) !== JSON.stringify(initialData.current);
 
 	useEffect(() => {
 		async function loadData() {
@@ -40,6 +49,7 @@ export default function ServicesEditor() {
 				const result: AdminData = await response.json();
 
 				setData(result);
+				initialData.current = result;
 
 				setExpandedCategories(
 					Object.fromEntries(Object.keys(result.categories).map((slug) => [slug, false])),
@@ -53,6 +63,10 @@ export default function ServicesEditor() {
 
 		loadData();
 	}, []);
+
+	useEffect(() => {
+		onUnsavedChanges(hasUnsavedChanges);
+	}, [hasUnsavedChanges, onUnsavedChanges]);
 
 	const handleSave = async () => {
 		if (!data) return;
@@ -102,6 +116,7 @@ export default function ServicesEditor() {
 
 			// Обновляем состояние после успешного сохранения
 			setData(updatedData);
+			initialData.current = updatedData;
 			setSlugDrafts({});
 			setMessage("Сохранено!");
 		} catch (error) {
@@ -141,52 +156,78 @@ export default function ServicesEditor() {
 		setData((prev) => (prev ? addService(prev, categorySlug) : prev));
 	};
 
-	const handleDeleteService = (slug: string) => {
+	const handleDeleteService = async (slug: string) => {
+		if (!data) return;
 		if (!confirm("Удалить услугу?")) return;
 
-		setData((prev) => (prev ? deleteService(prev, slug) : prev));
-	};
-
-	const handleDeleteCategory = (slug: string) => {
-		if (!confirm("Удалить категорию и все её услуги?")) return;
-
-		setData((prev) => (prev ? deleteCategory(prev, slug) : prev));
-	};
-
-	// TODO: переписать переименование в проверку на ошибку ли и передавать в categoryEditor и serviceEditor (там проверять)
-	const handleRenameCategory = (oldSlug: string) => {
-		if (!data) return;
-
-		const newSlug = slugDrafts[`category:${oldSlug}`] ?? oldSlug;
+		const updatedData = deleteService(data, slug);
 
 		try {
-			setData(renameCategory(data, oldSlug, newSlug));
-
-			setSlugDrafts((prev) => {
-				const next = { ...prev };
-				delete next[`category:${oldSlug}`];
-				return next;
+			const response = await fetch("/api/admin/data", {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json",
+				},
+				body: JSON.stringify(updatedData),
 			});
+
+			if (!response.ok) {
+				throw new Error("Не удалось удалить услугу");
+			}
+
+			const result = await response.json();
+
+			if (!result.success) {
+				throw new Error("Не удалось удалить услугу");
+			}
+
+			setData(updatedData);
+			initialData.current = updatedData;
+			setMessage("Услуга удалена");
 		} catch (error) {
-			setMessage(error instanceof Error ? error.message : "Ошибка изменения slug");
+			console.error(error);
+			setMessage("Ошибка удаления услуги");
 		}
 	};
 
-	const handleRenameService = (oldSlug: string) => {
+	const handleDeleteCategory = async (slug: string) => {
 		if (!data) return;
+		if (!confirm("Удалить категорию и все её услуги?")) return;
 
-		const newSlug = slugDrafts[`service:${oldSlug}`] ?? oldSlug;
+		const updatedData = deleteCategory(data, slug);
 
 		try {
-			setData(renameService(data, oldSlug, newSlug));
-
-			setSlugDrafts((prev) => {
-				const next = { ...prev };
-				delete next[`service:${oldSlug}`];
-				return next;
+			const response = await fetch("/api/admin/data", {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json",
+				},
+				body: JSON.stringify(updatedData),
 			});
+
+			if (!response.ok) {
+				throw new Error("Не удалось удалить категорию");
+			}
+
+			const result = await response.json();
+
+			if (!result.success) {
+				throw new Error("Не удалось удалить категорию");
+			}
+
+			setData(updatedData);
+			initialData.current = updatedData;
+
+			setExpandedCategories((prev) => {
+				const updated = { ...prev };
+				delete updated[slug];
+				return updated;
+			});
+
+			setMessage("Категория удалена");
 		} catch (error) {
-			setMessage(error instanceof Error ? error.message : "Ошибка изменения slug");
+			console.error(error);
+			setMessage("Ошибка удаления категории");
 		}
 	};
 
@@ -212,18 +253,15 @@ export default function ServicesEditor() {
 			<div className={styles.sectionHeader}>
 				<h2>Категории и услуги ({categoryEntries.length})</h2>
 
+				<button onClick={handleAddCategory} className={`${styles.btn} ${styles.btnAdd}`}>
+					+ Добавить категорию
+				</button>
 				<button
 					onClick={handleSave}
 					disabled={saving}
 					className={`${styles.btn} ${styles.btnSave}`}
 				>
 					{saving ? "Сохранение..." : "Сохранить всё с услугами"}
-				</button>
-			</div>
-
-			<div className={styles.sectionHeader}>
-				<button onClick={handleAddCategory} className={`${styles.btn} ${styles.btnAdd}`}>
-					+ Добавить категорию
 				</button>
 			</div>
 
@@ -249,6 +287,8 @@ export default function ServicesEditor() {
 							category={category}
 							categorySlug={categorySlug}
 							categoryServices={categoryServices}
+							allCategorySlugs={Object.keys(data.categories)}
+							allServiceSlugs={Object.keys(data.services)}
 							isExpanded={Boolean(expandedCategories[categorySlug])}
 							onToggle={handleToggleCategory}
 							onUpdateCategory={handleUpdateCategory}

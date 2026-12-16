@@ -3,7 +3,6 @@ import { Meta, ServiceSlug } from "@/src/shared/data/services/types";
 export interface Article {
 	slug: string;
 	title: string;
-	subtitle: ContentBlock[];
 	content: ContentBlock[];
 	date: string;
 	serviceSlug: ServiceSlug;

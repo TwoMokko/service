@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 
 import { metaDataHomePage, sectionTitles } from "@/src/shared/config";
+import { getPromos } from "@/src/shared/data/promo";
 import { getAllCategoriesWithServices } from "@/src/shared/data/services";
 import { SectionId } from "@/src/shared/types/types";
 import { InfoBlock, InfoBlockProps } from "@/src/shared/ui/infoBlock/InfoBlock";
@@ -29,6 +30,7 @@ export default async function Home() {
 			},
 		],
 	};
+	const promosData = getPromos();
 
 	return (
 		<>
@@ -41,6 +43,7 @@ export default async function Home() {
 
 			<ServicesPriceList services={categories} title="Прайс-лист" />
 			<PromoSwiper
+				promos={promosData}
 				idSection={SectionId.PROMO}
 				titleSection={sectionTitles[SectionId.PROMO]}
 			/>

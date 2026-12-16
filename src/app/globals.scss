@@ -207,6 +207,12 @@ input:focus {
 	border-radius: 5px;
 }
 
+body:has(.admin-page) {
+	> header {
+		display: none;
+	}
+}
+
 //.brand-info {
 //	letter-spacing: -0.02em;
 //

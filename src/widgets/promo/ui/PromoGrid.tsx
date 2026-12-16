@@ -5,7 +5,7 @@ import { FaRegEdit } from "react-icons/fa";
 import { TbArrowsDownUp } from "react-icons/tb";
 
 import { useModal } from "@/src/app/_providers/ModalProvider";
-import { promoData } from "@/src/shared/data/promo/promo";
+import { Promo } from "@/src/shared/data/promo/types";
 import { useDevice } from "@/src/shared/lib/hooks/useDevice";
 import { MultiSelectFilter } from "@/src/shared/ui/multiSelectFilter/MultiSelectFilter";
 import { Pagination } from "@/src/shared/ui/pagination/Pagination";
@@ -16,11 +16,11 @@ import styles from "./PromoGrid.module.scss";
 
 const ALL_TAG = "Все";
 
-type Promo = (typeof promoData)[number];
+interface PromoGridProps {
+	promos: Promo[];
+}
 
-interface PromoGridProps {}
-
-export function PromoGrid({}: PromoGridProps) {
+export function PromoGrid({ promos }: PromoGridProps) {
 	const { isMobile } = useDevice();
 	const { openModal, closeModal } = useModal();
 
@@ -30,21 +30,21 @@ export function PromoGrid({}: PromoGridProps) {
 	const itemsPerPage = isMobile ? 3 : 9;
 
 	const tags = useMemo(() => {
-		const uniqueTags = Array.from(new Set(promoData.map((promo) => promo.serviceTag)));
+		const uniqueTags = Array.from(new Set(promos.flatMap((promo) => promo.tags)));
 
 		return [ALL_TAG, ...uniqueTags];
-	}, []);
+	}, [promos]);
 
 	// Получение акций по выбранным категориям
 	const getFilteredPromos = (selected: string[]): Promo[] => {
 		if (selected.includes(ALL_TAG) || selected.length === 0) {
-			return promoData;
+			return promos;
 		}
 
-		return promoData.filter((promo) => selected.includes(promo.serviceTag));
+		return promos.filter((promo) => promo.tags.some((tag) => selected.includes(tag)));
 	};
 
-	const filteredPromos = useMemo(() => getFilteredPromos(selectedTags), [selectedTags]);
+	const filteredPromos = useMemo(() => getFilteredPromos(selectedTags), [selectedTags, promos]);
 
 	// Выбор нескольких категорий
 	const toggleTag = (tag: string, current: string[]) => {
@@ -72,8 +72,8 @@ export function PromoGrid({}: PromoGridProps) {
 	};
 
 	const getPromoCount = (selected: string[]) => {
-		return promoData.filter((promo) => {
-			return selected.includes(ALL_TAG) || selected.includes(promo.serviceTag);
+		return promos.filter((promo) => {
+			return selected.includes(ALL_TAG) || promo.tags.some((tag) => selected.includes(tag));
 		}).length;
 	};
 

@@ -3,35 +3,61 @@ import { execSync } from "node:child_process";
 import path from "node:path";
 
 const root = process.cwd();
-const apiDir = path.join(root, "src", "app", "api");
-const hiddenApiDir = path.join(root, "src", "app", "_api");
+const appDir = path.join(root, "src", "app");
 
-let renamed = false;
+// Список папок для временного скрытия от сборки.
+// Каждая запись: { from, to } относительно src/app
+const dirsToHide = [
+    { from: "api",     to: "_api" },
+    { from: "(admin)", to: "_(admin)" },
+];
 
-function restore() {
-    if (!renamed) return;
-    if (existsSync(apiDir)) {
-        console.warn("⚠ src/app/api уже существует, не восстанавливаю автоматически.");
+const moved = [];
+
+function hide(dir) {
+    const from = path.join(appDir, dir.from);
+    const to   = path.join(appDir, dir.to);
+
+    if (!existsSync(from)) {
+        console.log(`ℹ ${dir.from} не найдена, пропускаю`);
         return;
     }
-    renameSync(hiddenApiDir, apiDir);
-    renamed = false;
-    console.log("↩ src/app/_api → src/app/api восстановлена");
+    if (existsSync(to)) {
+        throw new Error(`⚠ ${dir.to} уже существует, не могу переименовать ${dir.from}`);
+    }
+
+    renameSync(from, to);
+    moved.push(dir);
+    console.log(`→ ${dir.from} → ${dir.to} (скрыта от сборки)`);
+}
+
+function restoreAll() {
+    while (moved.length) {
+        const dir = moved.pop();
+        const from = path.join(appDir, dir.from);
+        const to   = path.join(appDir, dir.to);
+
+        if (existsSync(from)) {
+            console.warn(`⚠ ${dir.from} уже существует, не восстанавливаю ${dir.to} автоматически`);
+            continue;
+        }
+        if (!existsSync(to)) {
+            console.warn(`⚠ ${dir.to} не найдена, пропускаю восстановление`);
+            continue;
+        }
+
+        renameSync(to, from);
+        console.log(`↩ ${dir.to} → ${dir.from} восстановлена`);
+    }
 }
 
 try {
-    if (existsSync(apiDir)) {
-        renameSync(apiDir, hiddenApiDir);
-        renamed = true;
-        console.log("→ src/app/api → src/app/_api (скрыта от сборки)");
-    } else {
-        console.log("ℹ src/app/api не найдена, пропускаю переименование");
-    }
+    for (const dir of dirsToHide) hide(dir);
 
     execSync("next build", { stdio: "inherit" });
 } catch (error) {
     console.error("✖ Сборка завершилась с ошибкой");
     process.exitCode = 1;
 } finally {
-    restore();
+    restoreAll();
 }

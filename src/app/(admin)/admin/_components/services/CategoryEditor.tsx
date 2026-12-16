@@ -8,6 +8,8 @@ interface CategoryEditorProps {
 	category: Category;
 	categorySlug: string;
 	categoryServices: Service[];
+	allCategorySlugs: string[];
+	allServiceSlugs: string[];
 	isExpanded: boolean;
 
 	onToggle: (slug: string) => void;
@@ -26,6 +28,8 @@ export default function CategoryEditor({
 	category,
 	categorySlug,
 	categoryServices,
+	allCategorySlugs,
+	allServiceSlugs,
 	isExpanded,
 	onToggle,
 	onUpdateCategory,
@@ -37,6 +41,16 @@ export default function CategoryEditor({
 	onSlugDraftChange,
 }: CategoryEditorProps) {
 	const categoryDraftKey = `category:${categorySlug}`;
+
+	const categorySlugDraft = slugDrafts[categoryDraftKey] ?? categorySlug;
+	const normalizedCategorySlug = categorySlugDraft.trim();
+
+	const categorySlugError = !normalizedCategorySlug
+		? "Slug не может быть пустым"
+		: normalizedCategorySlug !== categorySlug &&
+			  allCategorySlugs.includes(normalizedCategorySlug)
+			? "Такая категория уже существует"
+			: "";
 
 	return (
 		<div className={styles.categoryCard}>
@@ -107,13 +121,16 @@ export default function CategoryEditor({
 							<label className={styles.label}>Slug категории</label>
 
 							<input
-								className={styles.input}
-								value={slugDrafts[categoryDraftKey] ?? categorySlug}
+								className={`${styles.input} ${categorySlugError ? styles.inputError : ""}`}
+								value={categorySlugDraft}
 								onChange={(event) =>
 									onSlugDraftChange(categoryDraftKey, event.target.value)
 								}
 							/>
 						</div>
+						{categorySlugError && (
+							<span className={styles.errorText}>{categorySlugError}</span>
+						)}
 
 						<textarea
 							value={category.description}
@@ -160,14 +177,6 @@ export default function CategoryEditor({
 
 					<div className={styles.servicesHeader}>
 						<h4 className={styles.subheading}>Услуги категории</h4>
-
-						<button
-							type="button"
-							className={`${styles.btn} ${styles.btnAdd}`}
-							onClick={() => onAddService(categorySlug)}
-						>
-							+ Добавить услугу
-						</button>
 					</div>
 
 					{categoryServices.map((service) => {
@@ -183,9 +192,18 @@ export default function CategoryEditor({
 								onSlugDraftChange={(value) =>
 									onSlugDraftChange(serviceDraftKey, value)
 								}
+								allServiceSlugs={allServiceSlugs}
 							/>
 						);
 					})}
+
+					<button
+						type="button"
+						className={`${styles.btn} ${styles.btnAdd}`}
+						onClick={() => onAddService(categorySlug)}
+					>
+						+ Добавить услугу
+					</button>
 				</div>
 			)}
 		</div>

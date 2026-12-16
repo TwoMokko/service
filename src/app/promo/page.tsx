@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 
 import { metaDataPromoPage, sectionTitles } from "@/src/shared/config";
+import { getPromos } from "@/src/shared/data/promo";
 import { SectionId } from "@/src/shared/types/types";
 import { Breadcrumbs } from "@/src/shared/ui/breadcrumbs/Breadcrumbs";
 import { Contacts } from "@/src/widgets/contact";
@@ -16,6 +17,8 @@ export default function PromoPage() {
 		{ title: "Акции", href: "/promo" },
 	];
 
+	const promosData = getPromos();
+
 	return (
 		<div className="other-page">
 			<Breadcrumbs items={breadcrumbs} />
@@ -23,7 +26,7 @@ export default function PromoPage() {
 				<h1 className="page-title margin-bot">Акции</h1>
 			</div>
 			<FormSale />
-			<PromoGrid />
+			<PromoGrid promos={promosData} />
 			<Contacts
 				idSection={SectionId.CONTACTS}
 				titleSection={sectionTitles[SectionId.CONTACTS]}

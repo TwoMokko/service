@@ -8,6 +8,7 @@ interface ServiceEditorProps {
 	onDelete: (slug: string) => void;
 	slugDraft: string;
 	onSlugDraftChange: (value: string) => void;
+	allServiceSlugs: string[];
 }
 
 export default function ServiceEditor({
@@ -16,8 +17,17 @@ export default function ServiceEditor({
 	onDelete,
 	slugDraft,
 	onSlugDraftChange,
+	allServiceSlugs,
 }: ServiceEditorProps) {
 	const serviceSlug = service.slug;
+
+	const normalizedSlug = slugDraft.trim();
+
+	const slugError = !normalizedSlug
+		? "Slug не может быть пустым"
+		: normalizedSlug !== serviceSlug && allServiceSlugs.includes(normalizedSlug)
+			? "Slug не может повторяться (такой уже есть)"
+			: "";
 
 	const handleItemUpdate = (index: number, changes: Partial<(typeof service.items)[number]>) => {
 		const items = service.items.map((item, i) =>
@@ -68,11 +78,13 @@ export default function ServiceEditor({
 				<label className={styles.label}>Slug услуги</label>
 
 				<input
-					className={styles.input}
+					className={`${styles.input} ${slugError ? styles.inputError : ""}`}
 					value={slugDraft}
 					onChange={(event) => onSlugDraftChange(event.target.value)}
 				/>
 			</div>
+
+			{slugError && <span className={styles.errorText}>{slugError}</span>}
 
 			<input
 				value={service.shortDescription}

@@ -37,7 +37,7 @@ export default function ReviewEditor({
 				<label className={styles.label}>
 					Тип отзыва
 					<select
-						className={styles.input}
+						className={styles.inputSelect}
 						value={review.type}
 						onChange={(event) =>
 							onChangeType(review.id, event.target.value as Review["type"])
