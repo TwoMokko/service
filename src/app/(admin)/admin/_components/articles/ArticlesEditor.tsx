@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import {useEffect, useMemo, useRef, useState} from "react";
 
 import { Article } from "@/src/shared/data/articles/types";
 import { getAllCategories } from "@/src/shared/data/services";
@@ -10,15 +10,26 @@ import ArticleEditor from "./ArticleEditor";
 import styles from "../../admin.module.scss";
 
 type ArticlesData = Record<string, Article>;
-
-export default function ArticlesEditor() {
+interface ArticlesEditorProps {
+	onUnsavedChanges: (hasChanges: boolean) => void;
+}
+export default function ArticlesEditor({ onUnsavedChanges }: ArticlesEditorProps) {
 	const [articles, setArticles] = useState<ArticlesData>({});
+	const initialData = useRef<ArticlesData | null>(null);
 	const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
 	const [search, setSearch] = useState("");
 
 	const [loading, setLoading] = useState(true);
 	const [saving, setSaving] = useState(false);
 	const [message, setMessage] = useState("");
+
+	const hasUnsavedChanges =
+		initialData.current !== null &&
+		JSON.stringify(articles) !== JSON.stringify(initialData.current);
+
+	useEffect(() => {
+		onUnsavedChanges(hasUnsavedChanges);
+	}, [hasUnsavedChanges, onUnsavedChanges]);
 
 	useEffect(() => {
 		const loadArticles = async () => {
@@ -32,6 +43,7 @@ export default function ArticlesEditor() {
 				const data: ArticlesData = await response.json();
 
 				setArticles(data);
+				initialData.current = data;
 				setSelectedSlug(Object.keys(data)[0] ?? null);
 			} catch (error) {
 				console.error(error);
@@ -105,6 +117,7 @@ export default function ArticlesEditor() {
 				throw new Error("Ошибка сохранения статей");
 			}
 
+			initialData.current = articles;
 			setMessage("Сохранено!");
 		} catch (error) {
 			console.error(error);
@@ -171,6 +184,7 @@ export default function ArticlesEditor() {
 			}
 
 			setArticles(updatedArticles);
+			initialData.current = updatedArticles;
 			setSelectedSlug(null);
 			setMessage("Статья удалена");
 		} catch (error) {

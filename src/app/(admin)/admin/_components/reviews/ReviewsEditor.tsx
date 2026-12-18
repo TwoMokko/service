@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import type {
 	Review,
@@ -20,13 +20,24 @@ type ReviewDraft = {
 	photos: ReviewPhoto[];
 	videos: ReviewVideo[];
 };
-
-export default function ReviewsEditor() {
+interface ReviewsEditorProps {
+	onUnsavedChanges: (hasChanges: boolean) => void;
+}
+export default function ReviewsEditor({ onUnsavedChanges }: ReviewsEditorProps) {
 	const [reviews, setReviews] = useState<Review[]>([]);
+	const initialData = useRef<Review[] | null>(null);
 	const [loading, setLoading] = useState(true);
 	const [saving, setSaving] = useState(false);
 	const [message, setMessage] = useState("");
 	const [reviewDrafts, setReviewDrafts] = useState<Record<number, ReviewDraft>>({});
+
+	const hasUnsavedChanges =
+		initialData.current !== null &&
+		JSON.stringify(reviews) !== JSON.stringify(initialData.current);
+
+	useEffect(() => {
+		onUnsavedChanges(hasUnsavedChanges);
+	}, [hasUnsavedChanges, onUnsavedChanges]);
 
 	// Загружаем отзывы при открытии редактора
 	useEffect(() => {
@@ -41,6 +52,7 @@ export default function ReviewsEditor() {
 				const data: ReviewsData = await response.json();
 
 				setReviews(data.reviews);
+				initialData.current = data.reviews;
 			} catch (error) {
 				console.error(error);
 				setMessage("Ошибка загрузки отзывов");
@@ -71,6 +83,7 @@ export default function ReviewsEditor() {
 			}
 
 			setMessage("Сохранено!");
+			initialData.current = reviews;
 		} catch (error) {
 			console.error(error);
 			setMessage("Ошибка сохранения отзывов");
@@ -162,6 +175,7 @@ export default function ReviewsEditor() {
 			}
 
 			setReviews(updatedReviews);
+			initialData.current = updatedReviews;
 
 			setReviewDrafts((prev) => {
 				const updated = { ...prev };

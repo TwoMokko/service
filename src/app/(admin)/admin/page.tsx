@@ -16,24 +16,28 @@ export default function AdminPage() {
 	useUnsavedChanges(hasUnsavedChanges);
 
 	const handleTabChange = (tab: AdminTab) => {
+		if (tab === activeTab) return;
+
 		if (!hasUnsavedChanges) {
 			setActiveTab(tab);
-		} else {
-			const result = confirm("Есть несохранённые изменения. Переключиться без сохранения?");
-			if (result) {
-				setActiveTab(tab);
-				setHasUnsavedChanges(false);
-			}
+			return;
+		}
+
+		const result = confirm("Есть несохранённые изменения. Переключиться без сохранения?");
+
+		if (result) {
+			setActiveTab(tab);
+			setHasUnsavedChanges(false);
 		}
 	};
 
 	return (
 		<AdminLayout activeTab={activeTab} onTabChange={handleTabChange}>
 			{activeTab === "services" && <ServicesEditor onUnsavedChanges={setHasUnsavedChanges} />}
-			{activeTab === "reviews" && <ReviewsEditor />}
-			{activeTab === "brands" && <BrandsEditor />}
-			{activeTab === "promos" && <PromosEditor />}
-			{activeTab === "articles" && <ArticlesEditor />}
+			{activeTab === "reviews" && <ReviewsEditor onUnsavedChanges={setHasUnsavedChanges} />}
+			{activeTab === "brands" && <BrandsEditor onUnsavedChanges={setHasUnsavedChanges} />}
+			{activeTab === "promos" && <PromosEditor onUnsavedChanges={setHasUnsavedChanges} />}
+			{activeTab === "articles" && <ArticlesEditor onUnsavedChanges={setHasUnsavedChanges} />}
 		</AdminLayout>
 	);
 }

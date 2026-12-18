@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import {useEffect, useRef, useState} from "react";
 
 import styles from "@/src/app/(admin)/admin/admin.module.scss";
 import type { Promo } from "@/src/shared/data/promo/types";
@@ -8,13 +8,24 @@ import type { Promo } from "@/src/shared/data/promo/types";
 import type { AdminData } from "../../_lib/services";
 
 import PromoEditor from "./PromoEditor";
-
-export default function PromosEditor() {
+interface PromosEditorProps {
+	onUnsavedChanges: (hasChanges: boolean) => void;
+}
+export default function PromosEditor({ onUnsavedChanges }: PromosEditorProps) {
 	const [promos, setPromos] = useState<Promo[]>([]);
+	const initialData = useRef<Promo[] | null>(null);
 	const [loading, setLoading] = useState(true);
 	const [saving, setSaving] = useState(false);
 	const [message, setMessage] = useState("");
 	const [categories, setCategories] = useState<AdminData["categories"]>({});
+
+	const hasUnsavedChanges =
+		initialData.current !== null &&
+		JSON.stringify(promos) !== JSON.stringify(initialData.current);
+
+	useEffect(() => {
+		onUnsavedChanges(hasUnsavedChanges);
+	}, [hasUnsavedChanges, onUnsavedChanges]);
 
 	useEffect(() => {
 		async function loadData() {
@@ -34,6 +45,7 @@ export default function PromosEditor() {
 				]);
 
 				setPromos(promosData);
+				initialData.current = promosData;
 				setCategories(servicesData.categories);
 			} catch (error) {
 				console.error(error);
@@ -63,6 +75,7 @@ export default function PromosEditor() {
 				throw new Error("Не удалось сохранить акции");
 			}
 
+			initialData.current = promos;
 			setMessage("Сохранено!");
 		} catch (error) {
 			console.error(error);
@@ -107,6 +120,7 @@ export default function PromosEditor() {
 			}
 
 			setPromos(updatedPromos);
+			initialData.current = updatedPromos;
 			setMessage("Акция удалена");
 		} catch (error) {
 			console.error(error);

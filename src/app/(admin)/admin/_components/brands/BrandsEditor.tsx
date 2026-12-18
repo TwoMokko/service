@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import {useEffect, useRef, useState} from "react";
 
 import { Brand } from "@/src/shared/data/brands/types";
 
@@ -8,13 +8,25 @@ import BrandEditor from "./BrandEditor";
 
 import styles from "../../admin.module.scss";
 
-export default function BrandsEditor() {
+interface BrandsEditorProps {
+	onUnsavedChanges: (hasChanges: boolean) => void;
+}
+export default function BrandsEditor({onUnsavedChanges}: BrandsEditorProps) {
 	const [brands, setBrands] = useState<Record<string, Brand>>({});
+	const initialData = useRef<Record<string, Brand> | null>(null);
 	const [loading, setLoading] = useState(true);
 	const [saving, setSaving] = useState(false);
 	const [message, setMessage] = useState("");
 	const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
 	const [search, setSearch] = useState("");
+
+	const hasUnsavedChanges =
+		initialData.current !== null &&
+		JSON.stringify(brands) !== JSON.stringify(initialData.current);
+
+	useEffect(() => {
+		onUnsavedChanges(hasUnsavedChanges);
+	}, [hasUnsavedChanges, onUnsavedChanges]);
 
 	useEffect(() => {
 		const loadBrands = async () => {
@@ -33,6 +45,7 @@ export default function BrandsEditor() {
 				}
 
 				setBrands(data);
+				initialData.current = data;
 			} catch (error) {
 				console.error(error);
 				setMessage("Не удалось загрузить бренды");
@@ -112,6 +125,7 @@ export default function BrandsEditor() {
 			}
 
 			setBrands(updatedBrands);
+			initialData.current = updatedBrands;
 
 			// После сохранения обновляем выбранный ключ
 			if (selectedSlug) {
@@ -190,6 +204,7 @@ export default function BrandsEditor() {
 
 			setBrands(updatedBrands);
 			setSelectedSlug(Object.keys(updatedBrands)[0] ?? null);
+			initialData.current = updatedBrands;
 			setMessage("Бренд удалён");
 		} catch (error) {
 			console.error(error);

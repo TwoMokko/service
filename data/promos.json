@@ -1,71 +1,87 @@
 [
-	{
-		"id": "1",
-		"title": [
-			{
-				"text": "Места под ручками оклеим "
-			},
-			{
-				"text": "бесплатно",
-				"accent": true
-			}
-		],
-		"subtitle": "При оклейке зон риска — Подарок",
-		"dateEnd": "05.02.26",
-		"tags": ["Диагностика автомобиля"],
-		"categorySlugs": ["diagnostika"],
-		"img": "1.png"
-	},
-	{
-		"id": "2",
-		"title": [
-			{
-				"text": "Перезаправка кондиционера"
-			}
-		],
-		"subtitle": "",
-		"dateEnd": "05.02.26",
-		"tags": ["Слесарный ремонт"],
-		"categorySlugs": ["slesarny-remont"],
-		"img": "2.png",
-		"price": 3000,
-		"oldPrice": 4700
-	},
-	{
-		"id": "3",
-		"title": [
-			{
-				"text": "Проверка сход-развала "
-			},
-			{
-				"text": "со скидкой 50%",
-				"accent": true
-			}
-		],
-		"subtitle": "Точный курс: Безупречная управляемость!",
-		"dateEnd": "05.02.26",
-		"tags": ["Сход-развал"],
-		"categorySlugs": ["skhod-razval"],
-		"img": "3.png"
-	},
-	{
-		"id": "1796902708867",
-		"title": [
-			{
-				"text": "тест "
-			},
-			{
-				"text": "акция",
-				"accent": true
-			},
-			{
-				"text": "!"
-			}
-		],
-		"subtitle": "тест текст",
-		"dateEnd": "12.12.27",
-		"tags": ["Сход-развал"],
-		"categorySlugs": ["skhod-razval"],
-		"img": "4.png"
-	}
+  {
+    "id": "1",
+    "title": [
+      {
+        "text": "Места под ручками оклеим "
+      },
+      {
+        "text": "бесплатно",
+        "accent": true
+      }
+    ],
+    "subtitle": "При оклейке зон риска — Подарок",
+    "dateEnd": "05.02.26",
+    "tags": [
+      "Диагностика автомобиля"
+    ],
+    "categorySlugs": [
+      "diagnostika"
+    ],
+    "img": "1.png"
+  },
+  {
+    "id": "2",
+    "title": [
+      {
+        "text": "Перезаправка кондиционера"
+      }
+    ],
+    "subtitle": "",
+    "dateEnd": "05.02.26",
+    "tags": [
+      "Слесарный ремонт"
+    ],
+    "categorySlugs": [
+      "slesarny-remont"
+    ],
+    "img": "2.png",
+    "price": 3000,
+    "oldPrice": 4700
+  },
+  {
+    "id": "3",
+    "title": [
+      {
+        "text": "Проверка сход-развала "
+      },
+      {
+        "text": "со скидкой 50%",
+        "accent": true
+      }
+    ],
+    "subtitle": "Точный курс: Безупречная управляемость!",
+    "dateEnd": "05.02.26",
+    "tags": [
+      "Сход-развал"
+    ],
+    "categorySlugs": [
+      "skhod-razval"
+    ],
+    "img": "3.png"
+  },
+  {
+    "id": "1796902708867",
+    "title": [
+      {
+        "text": "тест "
+      },
+      {
+        "text": "акция",
+        "accent": true
+      },
+      {
+        "text": "!"
+      }
+    ],
+    "subtitle": "тест текст",
+    "dateEnd": "12.12.27",
+    "tags": [
+      "Сход-развал"
+    ],
+    "categorySlugs": [
+      "skhod-razval"
+    ],
+    "img": "4.png"
+  }
 ]
