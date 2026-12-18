@@ -89,14 +89,14 @@ export default function BrandEditor({
 						/>
 					</label>
 
-					<label className={styles.label}>
-						Ссылка
-						<input
-							className={styles.input}
-							value={brand.href}
-							onChange={(event) => onUpdateBrand("href", event.target.value)}
-						/>
-					</label>
+					{/*<label className={styles.label}>*/}
+					{/*	Ссылка*/}
+					{/*	<input*/}
+					{/*		className={styles.input}*/}
+					{/*		value={brand.href}*/}
+					{/*		onChange={(event) => onUpdateBrand("href", event.target.value)}*/}
+					{/*	/>*/}
+					{/*</label>*/}
 
 					<label className={styles.label}>
 						Краткое описание
@@ -106,30 +106,29 @@ export default function BrandEditor({
 							onChange={(event) => onUpdateBrand("description", event.target.value)}
 						/>
 					</label>
-
-					<div>
-						<h3 className={styles.serviceTitle}>Салоны</h3>
-						<h4 className={styles.subheading}>(в какую группу контаков попадет)</h4>
-
-						{(["salon1", "salon2", "salon3"] as const).map((salon) => (
-							<label key={salon}>
-								<input
-									type="checkbox"
-									checked={brand.salons.includes(salon)}
-									onChange={(event) => {
-										const salons = event.target.checked
-											? [...brand.salons, salon]
-											: brand.salons.filter((item) => item !== salon);
-
-										onUpdateBrand("salons", salons);
-									}}
-								/>
-								{salon}
-							</label>
-						))}
-					</div>
 				</div>
 
+				<div>
+					<h3 className={styles.serviceTitle}>Салоны</h3>
+					<h4 className={styles.subheading}>(в какую группу контаков попадет)</h4>
+
+					{(["salon1", "salon2", "salon3"] as const).map((salon) => (
+						<label key={salon}>
+							<input
+								type="checkbox"
+								checked={brand.salons.includes(salon)}
+								onChange={(event) => {
+									const salons = event.target.checked
+										? [...brand.salons, salon]
+										: brand.salons.filter((item) => item !== salon);
+
+									onUpdateBrand("salons", salons);
+								}}
+							/>
+							{salon}
+						</label>
+					))}
+				</div>
 				<div>
 					<h3 className={styles.serviceTitle}>SEO</h3>
 

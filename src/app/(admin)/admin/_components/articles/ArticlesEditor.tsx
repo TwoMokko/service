@@ -1,6 +1,6 @@
 "use client";
 
-import {useEffect, useMemo, useRef, useState} from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { Article } from "@/src/shared/data/articles/types";
 import { getAllCategories } from "@/src/shared/data/services";

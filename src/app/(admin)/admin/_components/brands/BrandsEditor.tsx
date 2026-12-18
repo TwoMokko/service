@@ -1,6 +1,6 @@
 "use client";
 
-import {useEffect, useRef, useState} from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { Brand } from "@/src/shared/data/brands/types";
 
@@ -11,7 +11,7 @@ import styles from "../../admin.module.scss";
 interface BrandsEditorProps {
 	onUnsavedChanges: (hasChanges: boolean) => void;
 }
-export default function BrandsEditor({onUnsavedChanges}: BrandsEditorProps) {
+export default function BrandsEditor({ onUnsavedChanges }: BrandsEditorProps) {
 	const [brands, setBrands] = useState<Record<string, Brand>>({});
 	const initialData = useRef<Record<string, Brand> | null>(null);
 	const [loading, setLoading] = useState(true);

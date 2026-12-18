@@ -1,10 +1,14 @@
 import { useMemo, useState } from "react";
 
+import { getAllArticles } from "@/src/shared/data/articles";
+import { brands } from "@/src/shared/data/brands";
 import { getAllCategoriesWithServices } from "@/src/shared/data/services";
-import { SearchResult } from "@/src/shared/types/types";
+import { matchesSearch } from "@/src/shared/lib/helpers/search";
+import type { SearchResult } from "@/src/shared/types/types";
 
 // Получаем данные один раз при загрузке модуля
 const categories = getAllCategoriesWithServices();
+const articles = getAllArticles();
 
 export function useSearchService() {
 	const [searchQuery, setSearchQuery] = useState("");
@@ -14,14 +18,32 @@ export function useSearchService() {
 
 		if (!query) return [];
 
-		return categories.flatMap((category) => {
+		const articleResults: SearchResult[] = articles
+			.filter((article) => matchesSearch(article.title, query))
+			.map((article) => ({
+				title: article.title,
+				href: `/articles/${article.slug}`,
+				type: "article",
+				description: "",
+			}));
+
+		const brandResults: SearchResult[] = Object.entries(brands)
+			.filter(([slug, brand]) => matchesSearch(brand.title, query))
+			.map(([slug, brand]) => ({
+				title: brand.title,
+				href: `/brands/${slug}`,
+				type: "brand",
+				description: brand.description,
+			}));
+
+		const serviceAndCategoryResults = categories.flatMap((category) => {
 			const categoryResults: SearchResult[] = [];
 
 			// Поиск по категории
-			if (category.title.toLocaleLowerCase("ru").includes(query)) {
+			if (matchesSearch(category.title, query)) {
 				categoryResults.push({
 					title: category.title,
-					href: category.slug,
+					href: `/services/${category.slug}`,
 					type: "category",
 					description: category.description,
 				});
@@ -29,16 +51,18 @@ export function useSearchService() {
 
 			// Поиск по услугам внутри категории
 			const servicesResults: SearchResult[] = category.items
-				.filter((service) => service.title.toLocaleLowerCase("ru").includes(query))
+				.filter((service) => matchesSearch(service.title, query))
 				.map((service) => ({
 					title: service.title,
-					href: `${category.slug}/${service.slug}`,
+					href: `/services/${category.slug}/${service.slug}`,
 					type: "service" as const,
 					description: service.shortDescription || service.description,
 				}));
 
 			return [...categoryResults, ...servicesResults];
 		});
+
+		return [...serviceAndCategoryResults, ...brandResults, ...articleResults];
 	}, [searchQuery]);
 
 	const handleSearch = (query: string) => {

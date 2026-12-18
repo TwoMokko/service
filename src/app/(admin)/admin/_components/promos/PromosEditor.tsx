@@ -1,6 +1,6 @@
 "use client";
 
-import {useEffect, useRef, useState} from "react";
+import { useEffect, useRef, useState } from "react";
 
 import styles from "@/src/app/(admin)/admin/admin.module.scss";
 import type { Promo } from "@/src/shared/data/promo/types";
@@ -8,6 +8,7 @@ import type { Promo } from "@/src/shared/data/promo/types";
 import type { AdminData } from "../../_lib/services";
 
 import PromoEditor from "./PromoEditor";
+
 interface PromosEditorProps {
 	onUnsavedChanges: (hasChanges: boolean) => void;
 }
