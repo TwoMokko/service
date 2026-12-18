@@ -4,7 +4,7 @@
 			"id": 3,
 			"title": "Слесарный ремонт",
 			"slug": "slesarny-remont",
-			"description": "Описание Слесарный Ремонт55 h",
+			"description": "Описание Слесарный Ремонт55",
 			"serviceSlugs": ["remont-transmissii", "zapusk-dvigatelya"],
 			"meta": {
 				"title": "Слесарный Ремонт seo",

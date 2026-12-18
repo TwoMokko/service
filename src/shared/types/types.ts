@@ -115,7 +115,7 @@ export interface UseYandexMapReturn {
 export interface SearchResult {
 	title: string;
 	href: string;
-	type: "category" | "service";
+	type: "category" | "service" | "article" | "brand" | "promo";
 	description: string;
 }
 

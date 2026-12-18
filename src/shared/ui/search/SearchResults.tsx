@@ -49,7 +49,7 @@ export default function SearchResults({
 							<Link
 								prefetch={false}
 								key={`${res.type}-${res.href}`}
-								href={`/services/${res.href}`}
+								href={res.href}
 								onClick={() => {
 									onSelect();
 									onClose();
