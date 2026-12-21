@@ -6,6 +6,7 @@ export interface ReviewAuthor {
 
 export interface ReviewBase {
 	id: number;
+	order: number;
 	author: ReviewAuthor;
 	rating: number;
 	link?: string;
@@ -61,6 +62,7 @@ export interface ReviewsData {
 export type ReviewMedia = ReviewPhoto | ReviewVideo;
 
 export type ReviewChanges = {
+	order?: number;
 	author?: Review["author"];
 	rating?: number;
 	text?: string;

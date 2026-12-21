@@ -51,6 +51,20 @@ export default function ReviewEditor({
 					</select>
 				</label>
 				<label className={styles.label}>
+					Порядок отображения
+					<input
+						type="number"
+						min={1}
+						className={styles.inputNumber}
+						value={review.order}
+						onChange={(event) =>
+							onUpdate(review.id, {
+								order: Number(event.target.value),
+							})
+						}
+					/>
+				</label>
+				<label className={styles.label}>
 					Имя автора
 					<input
 						className={styles.input}

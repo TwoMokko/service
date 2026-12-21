@@ -93,8 +93,10 @@ export default function ReviewsEditor({ onUnsavedChanges }: ReviewsEditorProps) 
 	};
 
 	const handleAddReview = () => {
+		const nextOrder = Math.max(0, ...reviews.map((review) => review.order)) + 1;
 		const newReview: Review = {
 			id: Date.now(),
+			order: nextOrder,
 			type: "text",
 			author: {
 				name: "",
@@ -204,6 +206,7 @@ export default function ReviewsEditor({ onUnsavedChanges }: ReviewsEditorProps) 
 
 				const base = {
 					id: review.id,
+					order: review.order,
 					author: review.author,
 					rating: review.rating,
 					link: review.link,

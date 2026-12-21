@@ -2,6 +2,7 @@
 	"reviews": [
 		{
 			"id": 1,
+			"order": 1,
 			"type": "text",
 			"author": {
 				"name": "Сергей К.",
@@ -14,6 +15,7 @@
 		},
 		{
 			"id": 5,
+			"order": 3,
 			"type": "text",
 			"author": {
 				"name": "Дмитрий Л.",
@@ -26,6 +28,7 @@
 		},
 		{
 			"id": 6,
+			"order": 4,
 			"type": "text",
 			"author": {
 				"name": "Ирина М.",
@@ -38,6 +41,7 @@
 		},
 		{
 			"id": 2,
+			"order": 2,
 			"type": "photo",
 			"author": {
 				"name": "Роман В.",
@@ -56,6 +60,7 @@
 		},
 		{
 			"id": 3,
+			"order": 7,
 			"type": "text-photo",
 			"author": {
 				"name": "Евгений Ч.",
@@ -84,6 +89,7 @@
 		},
 		{
 			"id": 4,
+			"order": 10,
 			"type": "video",
 			"author": {
 				"name": "Анна Д.",
@@ -101,6 +107,7 @@
 		},
 		{
 			"id": 7,
+			"order": 11,
 			"type": "text",
 			"author": {
 				"name": "Максим Т.",
@@ -113,6 +120,7 @@
 		},
 		{
 			"id": 8,
+			"order": 6,
 			"type": "text",
 			"author": {
 				"name": "Ольга С.",
@@ -125,6 +133,7 @@
 		},
 		{
 			"id": 9,
+			"order": 9,
 			"type": "text",
 			"author": {
 				"name": "Артём Г.",
@@ -137,6 +146,7 @@
 		},
 		{
 			"id": 10,
+			"order": 5,
 			"type": "text",
 			"author": {
 				"name": "Юлиан Вишнивецкий",
@@ -149,6 +159,7 @@
 		},
 		{
 			"id": 11,
+			"order": 8,
 			"type": "text",
 			"author": {
 				"name": "Владимир Р.",
@@ -161,6 +172,7 @@
 		},
 		{
 			"id": 12,
+			"order": 12,
 			"type": "text",
 			"author": {
 				"name": "Екатерина В.",
@@ -173,6 +185,7 @@
 		},
 		{
 			"id": 13,
+			"order": 13,
 			"type": "text",
 			"author": {
 				"name": "Павел Н.",
@@ -185,6 +198,7 @@
 		},
 		{
 			"id": 1794915274150,
+			"order": 14,
 			"type": "text",
 			"author": {
 				"name": "тест",
